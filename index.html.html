@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChemQuest SPM — Form 4 DLP Chemistry</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef2f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #d8e1ee;
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --primary-soft: rgba(14, 165, 233, 0.12);
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.12);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1a253f;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: #263554;
+      --primary: #38bdf8;
+      --primary-dark: #0ea5e9;
+      --primary-soft: rgba(56, 189, 248, 0.15);
+      --accent: #818cf8;
+      --accent-soft: rgba(129, 140, 248, 0.16);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(14, 165, 233, 0.3);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    body.dark .badge {
+      color: var(--primary);
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .theme-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 18px 60px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .section-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Trend Controls */
+    .trend-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .trend-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .trend-btn:hover {
+      border-color: var(--primary);
+    }
+    .trend-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+    }
+
+    .trend-banner {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+    .trend-banner.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+    .trend-banner strong {
+      color: var(--primary-dark);
+    }
+    body.dark .trend-banner strong {
+      color: var(--primary);
+    }
+
+    /* Explorer Layout */
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .explorer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pt-scroll {
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .pt-grid {
+      display: grid;
+      grid-template-columns: 56px repeat(8, minmax(60px, 1fr));
+      gap: 8px;
+      min-width: 580px;
+      align-items: center;
+    }
+
+    .pt-col-head, .pt-row-head {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pt-cell {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.22s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 82px;
+    }
+
+    .pt-cell:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .pt-cell.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+    }
+
+    .pt-cell.dimmed {
+      opacity: 0.35;
+      filter: grayscale(0.4);
+    }
+
+    .pt-cell.highlight-period {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    .pt-cell.highlight-group1 {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    .pt-cell.highlight-group17 {
+      border-color: var(--success);
+      background: var(--success-soft);
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    .pt-cell.highlight-group2 {
+      border-color: #ec4899;
+      background: rgba(236, 72, 153, 0.14);
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    .pt-cell.highlight-group18 {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .pt-num {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      align-self: flex-start;
+      line-height: 1;
+    }
+
+    .pt-sym {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 2px 0;
+    }
+
+    .pt-name {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .pt-mini-atom {
+      margin-top: 5px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      opacity: 0.85;
+      transition: all 0.3s ease;
+    }
+
+    .pt-empty {
+      min-height: 40px;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* Detail Card */
+    .detail-card {
+      position: sticky;
+      top: 132px;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .detail-symbol-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(14, 165, 233, 0.3);
+    }
+    .detail-symbol-box .num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .detail-symbol-box .sym {
+      font-size: 1.7rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .atom-stage {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 175px;
+      margin-bottom: 14px;
+    }
+
+    .atom-circle {
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #7dd3fc, var(--primary) 55%, var(--accent));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.35);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .atom-caption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .stat-value {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .note-pill {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+
+    /* Extension spdf & Monoatomic Ions styles */
+    .ext-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (max-width: 768px) {
+      .ext-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .spdf-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .spdf-code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin: 6px 0 10px;
+      word-break: break-word;
+    }
+    .shell-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .shell-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #fff;
+    }
+    .s1 { background: #0ea5e9; }
+    .s2 { background: #6366f1; }
+    .s3 { background: #10b981; }
+    .s4 { background: #f59e0b; }
+    .s5 { background: #ec4899; }
+
+    .ion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 820px) {
+      .ion-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 520px) {
+      .ion-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .ion-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .ion-card h4 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .ion-card p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .ion-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ion-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .detail-link-btn {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    body.dark .detail-link-btn {
+      color: var(--primary);
+    }
+
+    /* Accordions (Core Concept Notes) */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .accordion-head {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 18px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      transition: background 0.2s ease;
+    }
+    .accordion-head:hover {
+      background: var(--surface-alt);
+    }
+
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .accordion.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .accordion.open .accordion-body {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .accordion-body h4 {
+      margin: 14px 0 6px;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+    }
+    body.dark .accordion-body h4 {
+      color: var(--primary);
+    }
+
+    .accordion-body ul {
+      padding-left: 18px;
+      margin-bottom: 10px;
+    }
+    .accordion-body li {
+      margin-bottom: 5px;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .mini-table th {
+      background: var(--surface-alt);
+      font-weight: 800;
+    }
+
+    .ph-bar {
+      display: flex;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #fff;
+      text-align: center;
+    }
+    .ph-bar div {
+      flex: 1;
+      padding: 8px 4px;
+    }
+
+    /* Quiz */
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-question {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateX(3px);
+    }
+    .option-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--text);
+    }
+    .option-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+    .quiz-feedback.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+    .quiz-feedback.good {
+      background: var(--success-soft);
+      border-left: 4px solid var(--success);
+    }
+    .quiz-feedback.bad {
+      background: var(--danger-soft);
+      border-left: 4px solid var(--danger);
+    }
+
+    .primary-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 14px rgba(14, 165, 233, 0.28);
+    }
+    .primary-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .secondary-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .secondary-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .quiz-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    .quiz-summary {
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.35);
+    }
+
+    /* Flashcards */
+    .flash-wrap {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .flash-counter {
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .flash-scene {
+      perspective: 1000px;
+      margin-bottom: 18px;
+    }
+
+    .flash-card {
+      width: 100%;
+      min-height: 250px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flash-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flash-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .flash-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, var(--primary-soft), var(--accent-soft));
+      border-color: var(--primary);
+    }
+
+    .flash-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+    body.dark .flash-tag {
+      color: var(--primary);
+    }
+
+    .flash-term {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .flash-def {
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .flash-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    .flash-controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">⚛</div>
+        <div>
+          <h1>ChemQuest SPM</h1>
+          <p>Form 4 KSSM DLP Chemistry Interactive Lab</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="badge">Offline Ready • Single File</span>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+          <span id="themeIcon">🌙</span> <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+    <nav class="nav-bar" role="tablist">
+      <button class="tab-btn active" data-tab="explorer">⚛️ Periodic Table Explorer</button>
+      <button class="tab-btn" data-tab="notes">📘 Core Concept Notes</button>
+      <button class="tab-btn" data-tab="quiz">📝 Interactive Quiz (10 Qs)</button>
+      <button class="tab-btn" data-tab="flashcards">🗂️ Flashcards</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. INTERACTIVE PERIODIC TABLE EXPLORER -->
+    <section id="explorer" class="section active">
+      <h2 class="section-title">Interactive Periodic Table Trends Explorer</h2>
+      <p class="section-sub">Click any element to inspect its electron arrangement, relative atomic size, and monoatomic ion. Use the filters to visualise Periods 1–3 and Groups 1, 2, 17, and 18.</p>
+
+      <div class="trend-controls">
+        <button class="trend-btn active" data-trend="none">🔍 All Elements</button>
+        <button class="trend-btn" data-trend="period1">Period 1 (H, He)</button>
+        <button class="trend-btn" data-trend="period2">Period 2 (Li → Ne)</button>
+        <button class="trend-btn" data-trend="period3">➡️ Period 3 (Na → Ar)</button>
+        <button class="trend-btn" data-trend="group1">⬇️ Group 1 (Li → K)</button>
+        <button class="trend-btn" data-trend="group2">⬇️ Group 2 (Be → Ca)</button>
+        <button class="trend-btn" data-trend="group17">⬇️ Group 17 (F → I)</button>
+        <button class="trend-btn" data-trend="group18">Group 18 (He → Xe)</button>
+      </div>
+
+      <div id="trendBanner" class="trend-banner"></div>
+
+      <div class="explorer-grid">
+        <div class="card">
+          <div class="pt-scroll">
+            <div class="pt-grid" id="ptGrid"></div>
+          </div>
+          <div class="legend-row">
+            <span><i class="legend-dot" style="background: var(--primary);"></i>Period highlight</span>
+            <span><i class="legend-dot" style="background: var(--warn);"></i>Group 1</span>
+            <span><i class="legend-dot" style="background: #ec4899;"></i>Group 2</span>
+            <span><i class="legend-dot" style="background: var(--success);"></i>Group 17</span>
+            <span><i class="legend-dot" style="background: var(--accent);"></i>Group 18</span>
+            <span>Circle = relative atomic size</span>
+          </div>
+        </div>
+
+        <div class="card detail-card" id="detailCard">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Extension: Simple spdf Guide for Br and I -->
+      <div class="accordion" id="spdfAccordion" style="margin-top:20px;">
+        <button class="accordion-head">
+          <span>🧪 Extension: Why are Br and I arranged as 2.8.18.7 and 2.8.18.18.7? (Simple spdf Guide)</span>
+          <span class="accordion-chevron">▾</span>
+        </button>
+        <div class="accordion-body">
+          <p style="margin-top:12px;">Each main electron shell (1, 2, 3, 4, 5) contains subshells called <strong>s, p, d,</strong> and <strong>f</strong>. Each subshell has a maximum capacity:</p>
+          <div class="shell-pills" style="margin:8px 0 10px;">
+            <span class="shell-pill s1">s = max 2 e⁻</span>
+            <span class="shell-pill s2">p = max 6 e⁻</span>
+            <span class="shell-pill s3">d = max 10 e⁻</span>
+            <span class="shell-pill s4">f = max 14 e⁻</span>
+          </div>
+          <div class="note-pill" style="margin-bottom:10px;">
+            <strong>Filling Order Tip (Aufbau Rule):</strong> Electrons fill lower-energy subshells first. Slightly higher-shell <code>4s</code> fills <em>before</em> <code>3d</code>, and <code>5s</code> fills <em>before</em> <code>4d</code>. Once filled, we group them back by shell number to get the KSSM arrangement.
+          </div>
+          <div class="ext-grid">
+            <div class="spdf-box">
+              <h4 style="margin-top:0;">Bromine (Br, Z = 35)</h4>
+              <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">Full spdf configuration:</div>
+              <div class="spdf-code">1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁵</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">Noble-gas shorthand: <code>[Ar] 3d¹⁰ 4s² 4p⁵</code></div>
+              <div class="shell-pills" style="margin-top:10px;">
+                <span class="shell-pill s1">Shell 1 (1s²) = 2</span>
+                <span class="shell-pill s2">Shell 2 (2s²2p⁶) = 8</span>
+                <span class="shell-pill s3">Shell 3 (3s²3p⁶3d¹⁰) = 18</span>
+                <span class="shell-pill s4">Shell 4 (4s²4p⁵) = 7</span>
+              </div>
+              <p style="margin-top:8px;font-size:0.86rem;">Grouped by shell → <strong>2.8.18.7</strong></p>
+            </div>
+
+            <div class="spdf-box">
+              <h4 style="margin-top:0;">Iodine (I, Z = 53)</h4>
+              <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">Full spdf configuration:</div>
+              <div class="spdf-code">1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁵</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">Noble-gas shorthand: <code>[Kr] 4d¹⁰ 5s² 5p⁵</code></div>
+              <div class="shell-pills" style="margin-top:10px;">
+                <span class="shell-pill s1">Shell 1 (1s²) = 2</span>
+                <span class="shell-pill s2">Shell 2 (2s²2p⁶) = 8</span>
+                <span class="shell-pill s3">Shell 3 (3s²3p⁶3d¹⁰) = 18</span>
+                <span class="shell-pill s4">Shell 4 (4s²4p⁶4d¹⁰) = 18</span>
+                <span class="shell-pill s5">Shell 5 (5s²5p⁵) = 7</span>
+              </div>
+              <p style="margin-top:8px;font-size:0.86rem;">Grouped by shell → <strong>2.8.18.18.7</strong></p>
+            </div>
+          </div>
+          <p style="margin-top:12px;font-size:0.88rem;"><strong>Key takeaway:</strong> Even though their inner shells expand to 18 electrons, both Br and I still have <strong>7 valence electrons</strong> in their outermost shell — which is why both belong to <strong>Group 17 (Halogens)</strong>.</p>
+        </div>
+      </div>
+
+      <!-- Monoatomic Ions Reference Table -->
+      <div class="card" style="margin-top:20px;">
+        <h3 style="font-size:1.12rem;font-weight:800;margin-bottom:4px;">Chemical Formulae of Monoatomic Ions (Groups 1, 2, 13, 15, 16 &amp; 17)</h3>
+        <p style="font-size:0.86rem;color:var(--text-muted);">Atoms lose or gain valence electrons to achieve a stable <strong>duplet (2)</strong> or <strong>octet (8)</strong> electron arrangement.</p>
+        <div class="ion-grid">
+          <div class="ion-card" style="border-top-color:var(--warn);">
+            <h4>Group 1 (+1 charge)</h4>
+            <p>Loses 1 valence electron</p>
+            <div class="ion-badges">
+              <span class="ion-badge">Li⁺</span>
+              <span class="ion-badge">Na⁺</span>
+              <span class="ion-badge">K⁺</span>
+            </div>
+          </div>
+          <div class="ion-card" style="border-top-color:#ec4899;">
+            <h4>Group 2 (+2 charge)</h4>
+            <p>Loses 2 valence electrons</p>
+            <div class="ion-badges">
+              <span class="ion-badge">Be²⁺</span>
+              <span class="ion-badge">Mg²⁺</span>
+              <span class="ion-badge">Ca²⁺</span>
+            </div>
+          </div>
+          <div class="ion-card" style="border-top-color:var(--primary);">
+            <h4>Group 13 (+3 charge)</h4>
+            <p>Loses 3 valence electrons</p>
+            <div class="ion-badges">
+              <span class="ion-badge">Al³⁺</span>
+            </div>
+          </div>
+          <div class="ion-card" style="border-top-color:#8b5cf6;">
+            <h4>Group 15 (−3 charge)</h4>
+            <p>Gains 3 valence electrons</p>
+            <div class="ion-badges">
+              <span class="ion-badge">N³⁻</span>
+              <span class="ion-badge">P³⁻</span>
+            </div>
+          </div>
+          <div class="ion-card" style="border-top-color:#f97316;">
+            <h4>Group 16 (−2 charge)</h4>
+            <p>Gains 2 valence electrons</p>
+            <div class="ion-badges">
+              <span class="ion-badge">O²⁻</span>
+              <span class="ion-badge">S²⁻</span>
+            </div>
+          </div>
+          <div class="ion-card" style="border-top-color:var(--success);">
+            <h4>Group 17 (−1 charge)</h4>
+            <p>Gains 1 valence electron</p>
+            <div class="ion-badges">
+              <span class="ion-badge">F⁻</span>
+              <span class="ion-badge">Cl⁻</span>
+              <span class="ion-badge">Br⁻</span>
+              <span class="ion-badge">I⁻</span>
+            </div>
+          </div>
+        </div>
+        <div class="note-pill" style="margin-top:12px;">
+          <strong>Group 18 (He, Ne, Ar, Kr, Xe):</strong> Already have a stable duplet (He) or octet (Ne, Ar, Kr, Xe) electron arrangement, so they <strong>do not form monoatomic ions</strong>.
+        </div>
+      </div>
+
+      <!-- Formulae of Elements in Chemical Equations -->
+      <div class="card" style="margin-top:20px;">
+        <h3 style="font-size:1.12rem;font-weight:800;margin-bottom:4px;">Chemical Formulae of Elements in Chemical Equations</h3>
+        <p style="font-size:0.86rem;color:var(--text-muted);">When an element appears by itself in a chemical equation, write its formula based on how it naturally exists at room temperature and pressure:</p>
+        <div class="ion-grid">
+          <div class="ion-card" style="border-top-color:var(--danger);">
+            <h4>Diatomic Molecules (X₂)</h4>
+            <p>H₂, N₂, O₂ &amp; all Group 17 Halogens</p>
+            <div class="ion-badges">
+              <span class="ion-badge">H₂</span>
+              <span class="ion-badge">N₂</span>
+              <span class="ion-badge">O₂</span>
+              <span class="ion-badge">F₂</span>
+              <span class="ion-badge">Cl₂</span>
+              <span class="ion-badge">Br₂</span>
+              <span class="ion-badge">I₂</span>
+            </div>
+          </div>
+          <div class="ion-card" style="border-top-color:var(--primary);">
+            <h4>Metals &amp; Most Solid Non-Metals</h4>
+            <p>Written as single atom symbol (monoatomic)</p>
+            <div class="ion-badges">
+              <span class="ion-badge">Li</span>
+              <span class="ion-badge">Na</span>
+              <span class="ion-badge">K</span>
+              <span class="ion-badge">Be</span>
+              <span class="ion-badge">Mg</span>
+              <span class="ion-badge">Ca</span>
+              <span class="ion-badge">Al</span>
+              <span class="ion-badge">B</span>
+              <span class="ion-badge">C</span>
+              <span class="ion-badge">Si</span>
+              <span class="ion-badge">P</span>
+              <span class="ion-badge">S</span>
+            </div>
+          </div>
+          <div class="ion-card" style="border-top-color:var(--accent);">
+            <h4>Group 18 Noble Gases</h4>
+            <p>Exist as single atoms (monoatomic)</p>
+            <div class="ion-badges">
+              <span class="ion-badge">He</span>
+              <span class="ion-badge">Ne</span>
+              <span class="ion-badge">Ar</span>
+              <span class="ion-badge">Kr</span>
+              <span class="ion-badge">Xe</span>
+            </div>
+          </div>
+        </div>
+        <div class="note-pill" style="margin-top:12px;">
+          <strong>SPM Exam Tip:</strong> Remember <em>"<strong>H</strong>ave <strong>N</strong>o <strong>F</strong>ear <strong>O</strong>f <strong>I</strong>ce <strong>C</strong>old <strong>B</strong>r₂"</em> — the 7 diatomic elements (<strong>H₂, N₂, F₂, O₂, I₂, Cl₂, Br₂</strong>) must always be written with subscript <strong>₂</strong> in equations. (P is usually written as <code>P</code> and S as <code>S</code> in Form 4 SPM equations.)
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CORE CONCEPT NOTES -->
+    <section id="notes" class="section">
+      <h2 class="section-title">Core Concept Notes (Form 4 KSSM DLP)</h2>
+      <p class="section-sub">Bite-sized, exam-focused summaries with key SPM DLP English terminology.</p>
+
+      <div class="accordion-list">
+        <!-- Topic 1 -->
+        <div class="accordion open">
+          <button class="accordion-head">
+            <span>1. Trends in the Periodic Table (Across a Period & Down a Group)</span>
+            <span class="accordion-chevron">▾</span>
+          </button>
+          <div class="accordion-body">
+            <h4>Across a Period (Left → Right, e.g., Period 3: Na → Ar)</h4>
+            <ul>
+              <li><strong>Proton number increases</strong> → positive charge in the nucleus becomes stronger.</li>
+              <li>Electrons are added to the <strong>same electron-filled shell</strong>.</li>
+              <li>Stronger nuclear attraction pulls the valence electrons closer → <strong>atomic size (radius) decreases</strong>.</li>
+              <li><strong>Electronegativity increases</strong> because smaller atoms with stronger nuclear pull attract bonding electrons more strongly.</li>
+              <li>Elements transition from <strong>metals</strong> (Na, Mg, Al) → <strong>metalloid</strong> (Si) → <strong>non-metals</strong> (P, S, Cl, Ar).</li>
+            </ul>
+            <h4>Down a Group (Top → Bottom)</h4>
+            <ul>
+              <li>The <strong>number of electron-filled shells increases</strong>.</li>
+              <li>Valence electrons are located <strong>further from the nucleus</strong>.</li>
+              <li>Nuclear attraction on the valence electrons becomes weaker → <strong>atomic size increases</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Topic 2 -->
+        <div class="accordion">
+          <button class="accordion-head">
+            <span>2. Group 1 (Alkali Metals) & Group 17 (Halogens)</span>
+            <span class="accordion-chevron">▾</span>
+          </button>
+          <div class="accordion-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Group 1 (Alkali Metals: Li, Na, K)</th>
+                  <th>Group 17 (Halogens: F, Cl, Br, I)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Valence electrons</td>
+                  <td>1 (loses 1 e⁻ to form +1 ion)</td>
+                  <td>7 (gains 1 e⁻ to form -1 ion)</td>
+                </tr>
+                <tr>
+                  <td>Atomic size down group</td>
+                  <td>Increases</td>
+                  <td>Increases</td>
+                </tr>
+                <tr>
+                  <td>Reactivity down group</td>
+                  <td><strong>Increases</strong> (easier to lose outer electron due to weaker attraction)</td>
+                  <td><strong>Decreases</strong> (harder to attract an electron into outer shell due to weaker attraction)</td>
+                </tr>
+                <tr>
+                  <td>Physical state at r.t.p.</td>
+                  <td>Soft silvery solids</td>
+                  <td>F₂, Cl₂ (gas), Br₂ (liquid), I₂ (solid)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Topic 3 -->
+        <div class="accordion">
+          <button class="accordion-head">
+            <span>3. Chemical Bonds (Ionic vs Covalent)</span>
+            <span class="accordion-chevron">▾</span>
+          </button>
+          <div class="accordion-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Ionic Bond</th>
+                  <th>Covalent Bond</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Elements involved</td>
+                  <td>Metal + Non-metal</td>
+                  <td>Non-metal + Non-metal</td>
+                </tr>
+                <tr>
+                  <td>How bond forms</td>
+                  <td><strong>Transfer</strong> of valence electrons</td>
+                  <td><strong>Sharing</strong> of valence electrons</td>
+                </tr>
+                <tr>
+                  <td>Particles formed</td>
+                  <td>Positive & negative ions (e.g., NaCl)</td>
+                  <td>Neutral molecules (e.g., H₂O, CO₂)</td>
+                </tr>
+                <tr>
+                  <td>Melting/Boiling point</td>
+                  <td>High (strong electrostatic forces)</td>
+                  <td>Low (weak intermolecular forces)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Topic 4 -->
+        <div class="accordion">
+          <button class="accordion-head">
+            <span>4. Acids, Bases & Salts (pH Scale & Indicators)</span>
+            <span class="accordion-chevron">▾</span>
+          </button>
+          <div class="accordion-body">
+            <div class="ph-bar">
+              <div style="background:#ef4444;">1–2 Strong Acid</div>
+              <div style="background:#f97316;">3–6 Weak Acid</div>
+              <div style="background:#10b981;">7 Neutral</div>
+              <div style="background:#3b82f6;">8–11 Weak Alkali</div>
+              <div style="background:#6366f1;">12–14 Strong Alkali</div>
+            </div>
+            <ul>
+              <li><strong>Acid:</strong> Ionises in water to produce <strong>H⁺ ions</strong> (pH &lt; 7).</li>
+              <li><strong>Alkali:</strong> Ionises in water to produce <strong>OH⁻ ions</strong> (pH &gt; 7).</li>
+              <li><strong>Neutralisation:</strong> Acid + Alkali → Salt + Water (H⁺ + OH⁻ → H₂O).</li>
+              <li><strong>Indicators:</strong> Phenolphthalein (colourless in acid, pink in alkali); Methyl orange (red in acid, yellow in alkali); Litmus (red in acid, blue in alkali).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Topic 5 -->
+        <div class="accordion">
+          <button class="accordion-head">
+            <span>5. Rate of Reaction (Key Factors)</span>
+            <span class="accordion-chevron">▾</span>
+          </button>
+          <div class="accordion-body">
+            <p>Reactions happen faster when the <strong>frequency of effective collisions</strong> between particles increases:</p>
+            <ul>
+              <li><strong>Temperature ↑</strong> → Higher kinetic energy, particles move faster and collide more frequently with enough activation energy.</li>
+              <li><strong>Concentration ↑</strong> → More reactant particles per unit volume → higher collision frequency.</li>
+              <li><strong>Total Surface Area ↑</strong> (smaller solid pieces) → More exposed particles for collisions.</li>
+              <li><strong>Catalyst</strong> → Lowers the <strong>activation energy</strong>, providing an alternative pathway without being used up.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE QUIZ -->
+    <section id="quiz" class="section">
+      <div class="card">
+        <div class="quiz-top">
+          <div>
+            <h2 class="section-title" style="margin-bottom:2px;">Periodic Table Trends Quiz</h2>
+            <p class="section-sub" style="margin-bottom:0;">10 SPM-style multiple choice questions with instant explanations.</p>
+          </div>
+          <span class="badge" id="quizScoreBadge">Score: 0 / 10</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgress"></div>
+        </div>
+
+        <div id="quizBody"></div>
+      </div>
+    </section>
+
+    <!-- 4. FLASHCARDS -->
+    <section id="flashcards" class="section">
+      <h2 class="section-title" style="text-align:center;">SPM Chemistry Flashcards</h2>
+      <p class="section-sub" style="text-align:center;">Tap the card or click "Flip Card" to check the definition.</p>
+
+      <div class="flash-wrap">
+        <div class="flash-counter" id="flashCounter">Card 1 of 9</div>
+        <div class="flash-scene">
+          <div class="flash-card" id="flashCard">
+            <div class="flash-face flash-front">
+              <span class="flash-tag" id="flashTag">Key Term</span>
+              <div class="flash-term" id="flashTerm">Proton Number</div>
+              <div class="flash-hint">Click card to reveal definition</div>
+            </div>
+            <div class="flash-face flash-back">
+              <span class="flash-tag">Definition</span>
+              <div class="flash-def" id="flashDef"></div>
+              <div class="flash-hint">Click card to flip back</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-controls">
+          <button class="secondary-btn" id="prevCard">← Previous</button>
+          <button class="primary-btn" id="flipCardBtn">🔄 Flip Card</button>
+          <button class="secondary-btn" id="nextCard">Next →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ---------- THEME TOGGLE ----------
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      themeIcon.textContent = isDark ? '☀️' : '🌙';
+      themeLabel.textContent = isDark ? 'Light' : 'Dark';
+    });
+
+    // ---------- TAB SWITCHING ----------
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.section');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ---------- PERIODIC TABLE DATA ----------
+    // Grid coordinates: row (period 1,2,3,4,5) and col (1..8 representing Groups 1,2,13,14,15,16,17,18)
+    const elements = [
+      // Period 1
+      { sym: 'H', name: 'Hydrogen', num: 1, arr: '1', shells: 1, valence: 1, radius: 53, state: 'Gas', group: 1, period: 1, col: 1, cls: 'Non-metal (Special)', eqFormula: 'H₂', eqExample: '2H₂ + O₂ → 2H₂O', ion: '— (Non-metal / Special)', note: 'Unique element with 1 electron in 1 shell; placed separately in many tables as it is a non-metal.' },
+      { sym: 'He', name: 'Helium', num: 2, arr: '2', shells: 1, valence: 2, radius: 31, state: 'Gas', group: 18, period: 1, col: 8, cls: 'Noble Gas', eqFormula: 'He', eqExample: 'No reaction (chemically inert)', ion: 'None (stable duplet)', note: 'Has a stable duplet electron arrangement (2). Chemically unreactive (inert).' },
+
+      // Period 2
+      { sym: 'Li', name: 'Lithium', num: 3, arr: '2.1', shells: 2, valence: 1, radius: 152, state: 'Solid', group: 1, period: 2, col: 1, cls: 'Alkali Metal', eqFormula: 'Li', eqExample: '4Li + O₂ → 2Li₂O', ion: 'Li⁺', note: 'Soft metal; reacts vigorously with water to form LiOH and H₂.' },
+      { sym: 'Be', name: 'Beryllium', num: 4, arr: '2.2', shells: 2, valence: 2, radius: 112, state: 'Solid', group: 2, period: 2, col: 2, cls: 'Alkaline Earth Metal', eqFormula: 'Be', eqExample: '2Be + O₂ → 2BeO', ion: 'Be²⁺', note: 'Smaller atom than Li because it has more protons pulling the same 2 shells.' },
+      { sym: 'B', name: 'Boron', num: 5, arr: '2.3', shells: 2, valence: 3, radius: 85, state: 'Solid', group: 13, period: 2, col: 3, cls: 'Metalloid', eqFormula: 'B', eqExample: '4B + 3O₂ → 2B₂O₃', ion: '—', note: 'Shows properties between metals and non-metals.' },
+      { sym: 'C', name: 'Carbon', num: 6, arr: '2.4', shells: 2, valence: 4, radius: 77, state: 'Solid', group: 14, period: 2, col: 4, cls: 'Non-metal', eqFormula: 'C', eqExample: 'C + O₂ → CO₂', ion: '—', note: 'Forms 4 strong covalent bonds with other atoms.' },
+      { sym: 'N', name: 'Nitrogen', num: 7, arr: '2.5', shells: 2, valence: 5, radius: 70, state: 'Gas', group: 15, period: 2, col: 5, cls: 'Non-metal', eqFormula: 'N₂', eqExample: 'N₂ + 3H₂ → 2NH₃', ion: 'N³⁻', note: 'Diatomic gas (N₂) making up about 78% of air.' },
+      { sym: 'O', name: 'Oxygen', num: 8, arr: '2.6', shells: 2, valence: 6, radius: 66, state: 'Gas', group: 16, period: 2, col: 6, cls: 'Non-metal', eqFormula: 'O₂', eqExample: '2Mg + O₂ → 2MgO', ion: 'O²⁻', note: 'High electronegativity; readily gains 2 electrons to form O²⁻.' },
+      { sym: 'F', name: 'Fluorine', num: 9, arr: '2.7', shells: 2, valence: 7, radius: 64, state: 'Gas', group: 17, period: 2, col: 7, cls: 'Halogen', eqFormula: 'F₂', eqExample: '2Na + F₂ → 2NaF', ion: 'F⁻', note: 'Most electronegative and most reactive halogen due to its tiny atomic radius.' },
+      { sym: 'Ne', name: 'Neon', num: 10, arr: '2.8', shells: 2, valence: 8, radius: 62, state: 'Gas', group: 18, period: 2, col: 8, cls: 'Noble Gas', eqFormula: 'Ne', eqExample: 'No reaction (chemically inert)', ion: 'None (stable octet)', note: 'Chemically unreactive (inert) because it has a stable octet arrangement.' },
+
+      // Period 3
+      { sym: 'Na', name: 'Sodium', num: 11, arr: '2.8.1', shells: 3, valence: 1, radius: 186, state: 'Solid', group: 1, period: 3, col: 1, cls: 'Alkali Metal', eqFormula: 'Na', eqExample: '4Na + O₂ → 2Na₂O', ion: 'Na⁺', note: 'Largest atom in Period 3. Easily loses 1 electron to achieve a 2.8 octet.' },
+      { sym: 'Mg', name: 'Magnesium', num: 12, arr: '2.8.2', shells: 3, valence: 2, radius: 160, state: 'Solid', group: 2, period: 3, col: 2, cls: 'Alkaline Earth Metal', eqFormula: 'Mg', eqExample: '2Mg + O₂ → 2MgO', ion: 'Mg²⁺', note: 'Higher proton number than Na pulls the 3 shells closer inward.' },
+      { sym: 'Al', name: 'Aluminium', num: 13, arr: '2.8.3', shells: 3, valence: 3, radius: 143, state: 'Solid', group: 13, period: 3, col: 3, cls: 'Metal', eqFormula: 'Al', eqExample: '4Al + 3O₂ → 2Al₂O₃', ion: 'Al³⁺', note: 'Forms amphoteric oxide (Al₂O₃), reacting with both acids and alkalis.' },
+      { sym: 'Si', name: 'Silicon', num: 14, arr: '2.8.4', shells: 3, valence: 4, radius: 118, state: 'Solid', group: 14, period: 3, col: 4, cls: 'Metalloid', eqFormula: 'Si', eqExample: 'Si + O₂ → SiO₂', ion: '—', note: 'Transition point from metallic to non-metallic character in Period 3.' },
+      { sym: 'P', name: 'Phosphorus', num: 15, arr: '2.8.5', shells: 3, valence: 5, radius: 110, state: 'Solid', group: 15, period: 3, col: 5, cls: 'Non-metal', eqFormula: 'P', eqExample: '4P + 5O₂ → 2P₂O₅', ion: 'P³⁻', note: 'Non-metal that forms acidic oxides.' },
+      { sym: 'S', name: 'Sulphur', num: 16, arr: '2.8.6', shells: 3, valence: 6, radius: 103, state: 'Solid', group: 16, period: 3, col: 6, cls: 'Non-metal', eqFormula: 'S', eqExample: 'S + O₂ → SO₂', ion: 'S²⁻', note: 'Stronger nuclear charge than P shrinks the atomic radius further.' },
+      { sym: 'Cl', name: 'Chlorine', num: 17, arr: '2.8.7', shells: 3, valence: 7, radius: 99, state: 'Gas', group: 17, period: 3, col: 7, cls: 'Halogen', eqFormula: 'Cl₂', eqExample: '2Na + Cl₂ → 2NaCl', ion: 'Cl⁻', note: 'Less reactive than Fluorine because the 3rd shell is further from the nucleus.' },
+      { sym: 'Ar', name: 'Argon', num: 18, arr: '2.8.8', shells: 3, valence: 8, radius: 96, state: 'Gas', group: 18, period: 3, col: 8, cls: 'Noble Gas', eqFormula: 'Ar', eqExample: 'No reaction (chemically inert)', ion: 'None (stable octet)', note: 'Stable octet arrangement (2.8.8); inert gas.' },
+
+      // Period 4 & 5 selected elements
+      { sym: 'K', name: 'Potassium', num: 19, arr: '2.8.8.1', shells: 4, valence: 1, radius: 227, state: 'Solid', group: 1, period: 4, col: 1, cls: 'Alkali Metal', eqFormula: 'K', eqExample: '4K + O₂ → 2K₂O', ion: 'K⁺', note: 'More reactive than Na and Li. 4 shells make the valence electron easy to lose.' },
+      { sym: 'Ca', name: 'Calcium', num: 20, arr: '2.8.8.2', shells: 4, valence: 2, radius: 197, state: 'Solid', group: 2, period: 4, col: 2, cls: 'Alkaline Earth Metal', eqFormula: 'Ca', eqExample: '2Ca + O₂ → 2CaO', ion: 'Ca²⁺', note: 'Loses 2 valence electrons to form Ca²⁺ with a stable 2.8.8 octet.' },
+      { sym: 'Br', name: 'Bromine', num: 35, arr: '2.8.18.7', shells: 4, valence: 7, radius: 114, state: 'Liquid', group: 17, period: 4, col: 7, cls: 'Halogen', eqFormula: 'Br₂', eqExample: '2Na + Br₂ → 2NaBr', ion: 'Br⁻', note: 'Reddish-brown liquid at room temperature. Less reactive than Cl.' },
+      { sym: 'Kr', name: 'Krypton', num: 36, arr: '2.8.18.8', shells: 4, valence: 8, radius: 109, state: 'Gas', group: 18, period: 4, col: 8, cls: 'Noble Gas', eqFormula: 'Kr', eqExample: 'No reaction (chemically inert)', ion: 'None (stable octet)', note: 'Stable octet arrangement (2.8.18.8); noble gas used in lighting.' },
+      { sym: 'I', name: 'Iodine', num: 53, arr: '2.8.18.18.7', shells: 5, valence: 7, radius: 133, state: 'Solid', group: 17, period: 5, col: 7, cls: 'Halogen', eqFormula: 'I₂', eqExample: '2Na + I₂ → 2NaI', ion: 'I⁻', note: 'Purplish-black solid. Largest atom & least reactive among F, Cl, Br, I.' },
+      { sym: 'Xe', name: 'Xenon', num: 54, arr: '2.8.18.18.8', shells: 5, valence: 8, radius: 124, state: 'Gas', group: 18, period: 5, col: 8, cls: 'Noble Gas', eqFormula: 'Xe', eqExample: 'No reaction (chemically inert)', ion: 'None (stable octet)', note: 'Stable octet arrangement (2.8.18.18.8); heavy noble gas.' }
+    ];
+
+    const groupHeaders = ['', 'Grp 1', 'Grp 2', 'Grp 13', 'Grp 14', 'Grp 15', 'Grp 16', 'Grp 17', 'Grp 18'];
+    const ptGrid = document.getElementById('ptGrid');
+    const detailCard = document.getElementById('detailCard');
+    const trendBanner = document.getElementById('trendBanner');
+
+    let selectedSym = 'Na';
+    let currentTrend = 'none';
+
+    function renderGrid() {
+      ptGrid.innerHTML = '';
+
+      // Column headers
+      groupHeaders.forEach(label => {
+        const head = document.createElement('div');
+        head.className = 'pt-col-head';
+        head.textContent = label;
+        ptGrid.appendChild(head);
+      });
+
+      // Rows for Periods 1, 2, 3, 4, 5
+      [1, 2, 3, 4, 5].forEach(period => {
+        const rowHead = document.createElement('div');
+        rowHead.className = 'pt-row-head';
+        rowHead.textContent = `P${period}`;
+        ptGrid.appendChild(rowHead);
+
+        for (let col = 1; col <= 8; col++) {
+          const el = elements.find(e => e.period === period && e.col === col);
+          if (!el) {
+            const empty = document.createElement('div');
+            empty.className = 'pt-empty';
+            ptGrid.appendChild(empty);
+            continue;
+          }
+
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'pt-cell';
+          cell.dataset.sym = el.sym;
+
+          // Apply trend highlights
+          if (currentTrend === 'period1') {
+            if (el.period === 1) cell.classList.add('highlight-period');
+            else cell.classList.add('dimmed');
+          } else if (currentTrend === 'period2') {
+            if (el.period === 2) cell.classList.add('highlight-period');
+            else cell.classList.add('dimmed');
+          } else if (currentTrend === 'period3') {
+            if (el.period === 3) cell.classList.add('highlight-period');
+            else cell.classList.add('dimmed');
+          } else if (currentTrend === 'group1') {
+            if (el.group === 1 && el.sym !== 'H') cell.classList.add('highlight-group1');
+            else cell.classList.add('dimmed');
+          } else if (currentTrend === 'group2') {
+            if (el.group === 2) cell.classList.add('highlight-group2');
+            else cell.classList.add('dimmed');
+          } else if (currentTrend === 'group17') {
+            if (el.group === 17) cell.classList.add('highlight-group17');
+            else cell.classList.add('dimmed');
+          } else if (currentTrend === 'group18') {
+            if (el.group === 18) cell.classList.add('highlight-group18');
+            else cell.classList.add('dimmed');
+          }
+
+          if (el.sym === selectedSym) cell.classList.add('selected');
+
+          // Scaled mini dot (6px to 26px)
+          const dotSize = Math.max(8, Math.round((el.radius / 227) * 26));
+
+          cell.innerHTML = `
+            <span class="pt-num">${el.num}</span>
+            <span class="pt-sym">${el.sym}</span>
+            <span class="pt-name">${el.name}</span>
+            <span class="pt-mini-atom" style="width:${dotSize}px;height:${dotSize}px;" title="Relative atomic radius"></span>
+          `;
+
+          cell.addEventListener('click', () => {
+            selectedSym = el.sym;
+            renderGrid();
+            renderDetail(el);
+          });
+
+          ptGrid.appendChild(cell);
+        }
+      });
+    }
+
+    function renderDetail(el) {
+      // Scale big visual circle from 46px to 132px
+      const circlePx = Math.max(46, Math.round((el.radius / 227) * 132));
+      const spdfBtnHtml = (el.sym === 'Br' || el.sym === 'I')
+        ? `<button type="button" class="detail-link-btn" id="jumpSpdfBtn">🧪 See simple spdf explanation for ${el.sym}</button>`
+        : '';
+
+      detailCard.innerHTML = `
+        <div class="detail-header">
+          <div>
+            <h3 style="font-size:1.3rem;font-weight:800;">${el.name}</h3>
+            <p style="font-size:0.84rem;color:var(--text-muted);font-weight:600;">Period ${el.period} • Group ${el.sym === 'H' ? '— (Special)' : el.group} • ${el.cls}</p>
+          </div>
+          <div class="detail-symbol-box">
+            <span class="num">${el.num}</span>
+            <span class="sym">${el.sym}</span>
+          </div>
+        </div>
+
+        <div class="atom-stage">
+          <div class="atom-circle" style="width:${circlePx}px;height:${circlePx}px;">
+            ${el.sym}
+          </div>
+          <div class="atom-caption">Relative Atomic Radius: ${el.radius} pm</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-item">
+            <div class="stat-label">Proton Number</div>
+            <div class="stat-value">${el.num}</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Electron Arr.</div>
+            <div class="stat-value">${el.arr}</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Filled Shells</div>
+            <div class="stat-value">${el.shells}</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Valence e⁻</div>
+            <div class="stat-value">${el.valence}</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Physical State</div>
+            <div class="stat-value">${el.state}</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Monoatomic Ion</div>
+            <div class="stat-value">${el.ion}</div>
+          </div>
+          <div class="stat-item" style="grid-column: span 2;">
+            <div class="stat-label">Formula in Chemical Equation (as element)</div>
+            <div class="stat-value">${el.eqFormula}</div>
+          </div>
+          <div class="stat-item" style="grid-column: span 2;">
+            <div class="stat-label">Common Chemical Equation Example</div>
+            <div class="stat-value">${el.eqExample}</div>
+          </div>
+        </div>
+
+        <div class="note-pill"><strong>SPM Key Note:</strong> ${el.note}</div>
+        ${spdfBtnHtml}
+      `;
+
+      const jumpBtn = document.getElementById('jumpSpdfBtn');
+      if (jumpBtn) {
+        jumpBtn.addEventListener('click', () => {
+          const spdfAcc = document.getElementById('spdfAccordion');
+          spdfAcc.classList.add('open');
+          spdfAcc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    }
+
+    const trendButtons = document.querySelectorAll('.trend-btn');
+    const trendTexts = {
+      none: '',
+      period1: '<strong>Period 1 (H, He):</strong> Contains only 1 electron-filled shell. Hydrogen (1) is a special non-metal, while Helium (2) has a stable duplet arrangement.',
+      period2: '<strong>Across Period 2 (Li → Ne):</strong> Proton number increases while electrons fill the 2nd shell → stronger nuclear pull shrinks the <strong>atomic size</strong> from Li to Ne.',
+      period3: '<strong>Across Period 3 (Na → Ar):</strong> Proton number increases → stronger nuclear attraction pulls electrons in the <em>same shell</em> closer → <strong>atomic size decreases</strong>, electronegativity increases, and elements change from metal → metalloid → non-metal.',
+      group1: '<strong>Down Group 1 (Li → K):</strong> Number of electron-filled shells increases → valence electron is further from the nucleus → weaker attraction → <strong>atomic size increases</strong> and <strong>reactivity increases</strong> (easier to lose 1 electron).',
+      group2: '<strong>Down Group 2 (Be → Ca):</strong> 2 valence electrons (forms +2 ions: Be²⁺, Mg²⁺, Ca²⁺). More shells down the group increase atomic size and reactivity.',
+      group17: '<strong>Down Group 17 (F → I):</strong> Number of electron-filled shells increases → <strong>atomic size increases</strong> → weaker attraction from nucleus makes it harder to gain 1 electron → <strong>reactivity decreases</strong>.',
+      group18: '<strong>Group 18 Noble Gases (He → Xe):</strong> Have stable duplet (He) or octet (Ne, Ar, Kr, Xe) arrangements. They are chemically unreactive (inert) and do not form monoatomic ions.'
+    };
+
+    trendButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        trendButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTrend = btn.dataset.trend;
+
+        if (currentTrend === 'none') {
+          trendBanner.classList.remove('show');
+        } else {
+          trendBanner.innerHTML = trendTexts[currentTrend];
+          trendBanner.classList.add('show');
+        }
+        renderGrid();
+      });
+    });
+
+    // Initialize Explorer
+    renderGrid();
+    renderDetail(elements.find(e => e.sym === selectedSym));
+
+    // ---------- ACCORDIONS ----------
+    document.querySelectorAll('.accordion-head').forEach(head => {
+      head.addEventListener('click', () => {
+        head.parentElement.classList.toggle('open');
+      });
+    });
+
+    // ---------- QUIZ ----------
+    const quizData = [
+      {
+        q: '1. As you move down Group 1 (Li → Na → K), what happens to the atomic size?',
+        opts: ['Decreases', 'Increases', 'Remains constant', 'Increases then decreases'],
+        ans: 1,
+        exp: 'Down a group, the number of electron-filled shells increases, placing valence electrons further from the nucleus.'
+      },
+      {
+        q: '2. Why does atomic size decrease across Period 3 from Sodium (Na) to Chlorine (Cl)?',
+        opts: [
+          'The number of electron shells decreases',
+          'The number of neutrons decreases',
+          'Proton number increases, pulling electrons in the same shell closer',
+          'Electrons repel each other less strongly'
+        ],
+        ans: 2,
+        exp: 'Electrons are added to the same shell while proton number increases, resulting in stronger nuclear attraction.'
+      },
+      {
+        q: '3. Which element in Period 3 has the largest atomic radius?',
+        opts: ['Argon (Ar)', 'Chlorine (Cl)', 'Silicon (Si)', 'Sodium (Na)'],
+        ans: 3,
+        exp: 'Atomic size decreases left-to-right across a period, so Sodium (far left) is the largest in Period 3.'
+      },
+      {
+        q: '4. What is the electron arrangement of an element with proton number 17 (Chlorine)?',
+        opts: ['2.8.7', '2.7.8', '2.8.8', '2.8.1'],
+        ans: 0,
+        exp: 'Chlorine has 17 electrons: 2 in the first shell, 8 in the second shell, and 7 in the third shell (2.8.7).'
+      },
+      {
+        q: '5. How does the reactivity of Group 1 elements change down the group?',
+        opts: ['Decreases', 'Increases', 'Stays the same', 'Becomes unreactive'],
+        ans: 1,
+        exp: 'As atomic size increases, the single valence electron is further from the nucleus and is lost more easily.'
+      },
+      {
+        q: '6. Why is Fluorine (F) more reactive than Iodine (I) in Group 17?',
+        opts: [
+          'Fluorine has more electron shells',
+          'Fluorine has a smaller atomic size, so its nucleus attracts an incoming electron more strongly',
+          'Fluorine is a solid at room temperature',
+          'Iodine loses electrons more easily'
+        ],
+        ans: 1,
+        exp: 'Halogens react by gaining 1 electron. A smaller radius means stronger nuclear pull on the incoming electron.'
+      },
+      {
+        q: '7. Which trend occurs going from left to right across Period 3?',
+        opts: [
+          'Metallic properties increase',
+          'Atomic radius increases',
+          'Electronegativity increases',
+          'Number of shells increases'
+        ],
+        ans: 2,
+        exp: 'Smaller atomic size and stronger nuclear charge across a period make atoms attract bonding electrons more strongly.'
+      },
+      {
+        q: '8. Element X has electron arrangement 2.8.2. Which Period and Group does X belong to?',
+        opts: ['Period 2, Group 3', 'Period 3, Group 2', 'Period 3, Group 12', 'Period 2, Group 2'],
+        ans: 1,
+        exp: 'It has 3 electron-filled shells (Period 3) and 2 valence electrons (Group 2).'
+      },
+      {
+        q: '9. Which halogen is a reddish-brown liquid at room temperature and pressure?',
+        opts: ['Fluorine (F₂)', 'Chlorine (Cl₂)', 'Bromine (Br₂)', 'Iodine (I₂)'],
+        ans: 2,
+        exp: 'At room temperature: F₂ and Cl₂ are gases, Br₂ is a liquid, and I₂ is a solid.'
+      },
+      {
+        q: '10. Elements in the same Group of the Periodic Table have the same number of:',
+        opts: ['Protons', 'Neutrons', 'Electron-filled shells', 'Valence electrons'],
+        ans: 3,
+        exp: 'The number of valence electrons determines the Group and gives elements similar chemical properties.'
+      }
+    ];
+
+    let qIndex = 0;
+    let qScore = 0;
+    let answered = false;
+
+    const quizBody = document.getElementById('quizBody');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const quizProgress = document.getElementById('quizProgress');
+
+    function renderQuiz() {
+      quizScoreBadge.textContent = `Score: ${qScore} / ${quizData.length}`;
+      quizProgress.style.width = `${(qIndex / quizData.length) * 100}%`;
+
+      if (qIndex >= quizData.length) {
+        const pct = Math.round((qScore / quizData.length) * 100);
+        const msg = pct >= 80 ? 'Awesome work, SPM Chemistry star!' : pct >= 50 ? 'Good effort! Review the Explorer & Notes to level up.' : 'Keep practising! Try the Flashcards and retry.';
+        quizBody.innerHTML = `
+          <div class="quiz-summary">
+            <div class="score-circle">
+              <span>${qScore}/${quizData.length}</span>
+            </div>
+            <h3 style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">${pct}% — Quiz Complete!</h3>
+            <p style="color:var(--text-muted);margin-bottom:18px;">${msg}</p>
+            <button class="primary-btn" id="retryQuizBtn">🔄 Retry Quiz</button>
+          </div>
+        `;
+        document.getElementById('retryQuizBtn').addEventListener('click', () => {
+          qIndex = 0;
+          qScore = 0;
+          answered = false;
+          renderQuiz();
+        });
+        return;
+      }
+
+      const item = quizData[qIndex];
+      answered = false;
+
+      quizBody.innerHTML = `
+        <div class="quiz-question">${item.q}</div>
+        <div class="quiz-options">
+          ${item.opts.map((opt, idx) => `<button class="option-btn" data-idx="${idx}">${opt}</button>`).join('')}
+        </div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div class="quiz-actions">
+          <button class="primary-btn" id="nextQBtn" style="display:none;">${qIndex === quizData.length - 1 ? 'See Results →' : 'Next Question →'}</button>
+        </div>
+      `;
+
+      const optBtns = quizBody.querySelectorAll('.option-btn');
+      const feedback = document.getElementById('quizFeedback');
+      const nextBtn = document.getElementById('nextQBtn');
+
+      optBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          const chosen = Number(btn.dataset.idx);
+          const isCorrect = chosen === item.ans;
+
+          optBtns.forEach(b => (b.disabled = true));
+          if (isCorrect) {
+            qScore++;
+            btn.classList.add('correct');
+            feedback.className = 'quiz-feedback show good';
+            feedback.innerHTML = `<strong>✅ Correct!</strong> ${item.exp}`;
+          } else {
+            btn.classList.add('wrong');
+            optBtns[item.ans].classList.add('correct');
+            feedback.className = 'quiz-feedback show bad';
+            feedback.innerHTML = `<strong>❌ Not quite.</strong> ${item.exp}`;
+          }
+
+          quizScoreBadge.textContent = `Score: ${qScore} / ${quizData.length}`;
+          nextBtn.style.display = 'inline-block';
+        });
+      });
+
+      nextBtn.addEventListener('click', () => {
+        qIndex++;
+        renderQuiz();
+      });
+    }
+
+    renderQuiz();
+
+    // ---------- FLASHCARDS ----------
+    const flashcards = [
+      { term: 'Proton Number', def: 'The number of protons in the nucleus of an atom. Determines the element’s position in the Periodic Table.' },
+      { term: 'Valence Electrons', def: 'Electrons located in the outermost electron-filled shell of an atom. Determines the element’s chemical properties.' },
+      { term: 'Electronegativity', def: 'The measure of an atom’s tendency to attract electrons toward itself in a chemical bond.' },
+      { term: 'Atomic Size (Radius)', def: 'Distance from the nucleus to the outermost electron shell. Decreases across a period; increases down a group.' },
+      { term: 'Alkali Metals (Group 1)', def: 'Soft, reactive metals with 1 valence electron (Li, Na, K). Reactivity increases down the group.' },
+      { term: 'Halogens (Group 17)', def: 'Reactive non-metals with 7 valence electrons (F, Cl, Br, I). Reactivity decreases down the group.' },
+      { term: 'Ionic Bond', def: 'A chemical bond formed by the transfer of electrons from a metal atom to a non-metal atom, producing oppositely charged ions.' },
+      { term: 'Covalent Bond', def: 'A chemical bond formed by the sharing of valence electrons between non-metal atoms.' },
+      { term: 'Catalyst', def: 'A substance that increases the rate of a chemical reaction by lowering the activation energy, without being chemically changed at the end.' }
+    ];
+
+    let cardIdx = 0;
+    const flashCard = document.getElementById('flashCard');
+    const flashTerm = document.getElementById('flashTerm');
+    const flashDef = document.getElementById('flashDef');
+    const flashCounter = document.getElementById('flashCounter');
+
+    function renderCard() {
+      flashCard.classList.remove('flipped');
+      setTimeout(() => {
+        flashTerm.textContent = flashcards[cardIdx].term;
+        flashDef.textContent = flashcards[cardIdx].def;
+        flashCounter.textContent = `Card ${cardIdx + 1} of ${flashcards.length}`;
+      }, 120);
+    }
+
+    flashCard.addEventListener('click', () => flashCard.classList.toggle('flipped'));
+    document.getElementById('flipCardBtn').addEventListener('click', () => flashCard.classList.toggle('flipped'));
+    document.getElementById('prevCard').addEventListener('click', () => {
+      cardIdx = (cardIdx - 1 + flashcards.length) % flashcards.length;
+      renderCard();
+    });
+    document.getElementById('nextCard').addEventListener('click', () => {
+      cardIdx = (cardIdx + 1) % flashcards.length;
+      renderCard();
+    });
+
+    // Init first flashcard immediately
+    flashTerm.textContent = flashcards[0].term;
+    flashDef.textContent = flashcards[0].def;
+  </script>
+</body>
+</html>
