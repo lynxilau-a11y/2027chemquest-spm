@@ -752,6 +752,142 @@
       font-weight: 800;
     }
 
+    .cot-steps {
+      list-style: none;
+      padding: 0 !important;
+      margin: 8px 0 0 !important;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cot-steps li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin: 0 !important;
+    }
+    .cot-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    /* Stacked mathematical fraction styling */
+    .math-eq {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.25;
+      padding: 0 4px;
+    }
+    .frac .num {
+      border-bottom: 2px solid var(--text);
+      padding: 0 6px 2px;
+      width: 100%;
+      text-align: center;
+    }
+    .frac .den {
+      padding: 2px 6px 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Instantaneous Rate 3-Step Visual Diagram */
+    .tangent-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 14px 0 12px;
+    }
+    @media (max-width: 768px) {
+      .tangent-steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .tangent-step-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tangent-step-card.full-span {
+      grid-column: 1 / -1;
+    }
+    .tangent-step-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--warn-soft);
+      color: var(--text);
+      border: 1px solid var(--warn);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .tangent-step-desc {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .tangent-svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      margin: 2px auto 0;
+      display: block;
+    }
+    .tangent-tip {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.79rem;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .tangent-step3-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      gap: 16px;
+      margin-top: 4px;
+    }
+    .tangent-formula-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
     .ph-bar {
       display: flex;
       border-radius: 10px;
@@ -1000,6 +1136,235 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+
+    /* Topic Filter Pills (Quiz & Flashcards) */
+    .topic-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .topic-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .topic-pill:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+    .topic-pill.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.28);
+    }
+
+    /* Badge Shelf Modal */
+    .badge-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .badge-modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+    .badge-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+    .badge-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .badge-close-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 680px) {
+      .badge-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 440px) {
+      .badge-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .badge-item {
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .badge-item.locked {
+      opacity: 0.58;
+      filter: grayscale(0.75);
+    }
+    .badge-item.unlocked {
+      border-color: var(--primary);
+      background: linear-gradient(155deg, var(--primary-soft), var(--accent-soft));
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.16);
+    }
+    .badge-icon {
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .badge-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .badge-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .badge-status {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .badge-item.unlocked .badge-status {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .badge-item.locked .badge-status {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .badge-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      margin-left: 4px;
+      border: 1px solid var(--primary);
+      background: var(--surface);
+      color: var(--primary-dark);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    body.dark .badge-dl-btn {
+      color: var(--primary);
+    }
+    .badge-dl-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    .badge-name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .badge-name-input {
+      flex: 1;
+      min-width: 180px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-family: var(--font);
+    }
+    .badge-name-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .badge-modal-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Unlock Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .badge-toast {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 320px;
+      animation: toastSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
   </style>
 </head>
 <body>
@@ -1015,6 +1380,9 @@
       </div>
       <div class="header-actions">
         <span class="badge">Offline Ready • Single File</span>
+        <button class="theme-btn" id="badgeShelfBtn" aria-label="View Chemistry Badges">
+          🏆 <span>Badges</span> <strong id="badgeCountLabel">0/9</strong>
+        </button>
         <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
           <span id="themeIcon">🌙</span> <span id="themeLabel">Dark</span>
         </button>
@@ -1023,8 +1391,8 @@
     <nav class="nav-bar" role="tablist">
       <button class="tab-btn active" data-tab="explorer">⚛️ Periodic Table Explorer</button>
       <button class="tab-btn" data-tab="notes">📘 Core Concept Notes</button>
-      <button class="tab-btn" data-tab="quiz">📝 Interactive Quiz (10 Qs)</button>
-      <button class="tab-btn" data-tab="flashcards">🗂️ Flashcards</button>
+      <button class="tab-btn" data-tab="quiz">📝 Interactive Quiz (24 Qs)</button>
+      <button class="tab-btn" data-tab="flashcards">🗂️ Flashcards (24)</button>
     </nav>
   </header>
 
@@ -1176,89 +1544,142 @@
           </div>
         </div>
       </div>
+
+      <!-- Isotopes Quick Guide -->
+      <div class="card" style="margin-top:20px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+          <div>
+            <h3 style="font-size:1.12rem;font-weight:800;margin-bottom:3px;">☢️ Quick Guide: Isotopes (Chapter 2.4)</h3>
+            <p style="font-size:0.86rem;color:var(--text-muted);"><strong>Isotopes</strong> are <strong>atoms</strong> of the same element with the <strong>same number of protons</strong> (atomic number) but <strong>different numbers of neutrons</strong> (nucleon/mass number).</p>
+          </div>
+          <a href="https://applets.kcvs.ca/IPTEI/IPTEI.html?authuser=0" target="_blank" rel="noopener" class="detail-link-btn" style="text-decoration:none;margin-top:0;">🌍 Periodic Table of Isotopes ↗</a>
+        </div>
+
+        <div class="note-pill" style="margin-bottom:12px;">
+          <strong>Key Property Rule:</strong> Because isotopes have the same number of protons and electrons, they have the <strong>same chemical properties</strong> — but because their masses differ, they have <strong>different physical properties</strong> (e.g. density, boiling point).
+        </div>
+
+        <div class="ext-grid" style="margin-top:0;">
+          <div class="spdf-box" style="border-left:4px solid var(--success);">
+            <h4 style="margin-top:0;">✅ Stable Isotopes</h4>
+            <p style="font-size:0.83rem;margin-bottom:8px;">Have a stable nucleus that does not decay over time. Natural samples are mixtures of isotopes whose <strong>natural abundance (%)</strong> determines an element’s average relative atomic mass.</p>
+            <ul style="padding-left:18px;font-size:0.83rem;margin-bottom:0;">
+              <li><strong>Hydrogen:</strong> Hydrogen-1 (protium) &amp; Hydrogen-2 (deuterium)</li>
+              <li><strong>Carbon:</strong> Carbon-12 (98.9%) &amp; Carbon-13 (1.1%)</li>
+              <li><strong>Oxygen:</strong> Oxygen-16 &amp; Oxygen-18</li>
+              <li><strong>Chlorine:</strong> Cl-35 (75%) &amp; Cl-37 (25%) → gives Cl an average <em>A</em><sub>r</sub> of <strong>35.5</strong></li>
+            </ul>
+          </div>
+
+          <div class="spdf-box" style="border-left:4px solid var(--warn);">
+            <h4 style="margin-top:0;">☢️ Radioactive Isotopes (Radioisotopes)</h4>
+            <p style="font-size:0.83rem;margin-bottom:8px;">Have an <strong>unstable nucleus</strong> that undergoes radioactive decay, releasing radiation (<strong>α</strong>, <strong>β</strong>, or <strong>γ</strong>). Widely used in science and industry:</p>
+            <ul style="padding-left:18px;font-size:0.83rem;margin-bottom:0;">
+              <li><strong>Carbon-14:</strong> Radiocarbon dating to estimate the age of fossils &amp; artefacts</li>
+              <li><strong>Sodium-24:</strong> Detecting leaks in underground pipes</li>
+              <li><strong>Phosphorus-32:</strong> Tracking phosphate fertiliser uptake in agriculture</li>
+              <li><strong>Hydrogen-3 (Tritium) &amp; Uranium-235:</strong> Nuclear research &amp; nuclear power (fission)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 2. CORE CONCEPT NOTES -->
     <section id="notes" class="section">
-      <h2 class="section-title">Core Concept Notes (Form 4 KSSM DLP)</h2>
-      <p class="section-sub">Expand any topic below for exam-focused SPM summaries, comparison tables, and key explanations.</p>
+      <h2 class="section-title">Core Concept Notes (SPM Form 4 DLP)</h2>
+      <p class="section-sub">High-yield revision notes organised by chapter. Tap any topic header to expand or collapse.</p>
 
       <div class="accordion-list">
-        <!-- 1. Periodic Table Trends -->
+        <!-- SECTION 1: PERIODIC TABLE TRENDS -->
         <div class="accordion open">
           <button class="accordion-head">
             <span>1. Periodic Table Trends (Across a Period &amp; Down a Group)</span>
             <span class="accordion-chevron">▾</span>
           </button>
           <div class="accordion-body">
-            <h4>Across a Period (Left → Right, e.g. Period 3: Na → Ar)</h4>
+            <h4>Across Period 3 (Na → Mg → Al → Si → P → S → Cl → Ar)</h4>
             <ul>
-              <li><strong>Proton number increases</strong> by +1, while new electrons are added to the <strong>same electron-filled shell</strong>.</li>
-              <li><strong>Nuclear attraction increases</strong>, pulling the valence electrons closer → <strong>atomic size decreases</strong>.</li>
-              <li><strong>Electronegativity increases</strong> (easier to attract bonding electrons).</li>
-              <li>Elements change from <strong>metal → metalloid → non-metal</strong>; oxides change from <strong>basic → amphoteric → acidic</strong>.</li>
+              <li><strong>Atomic size decreases:</strong> Proton number increases while electrons are added to the <em>same</em> 3rd shell → stronger nuclear attraction pulls valence electrons closer to the nucleus.</li>
+              <li><strong>Electronegativity increases:</strong> Smaller atomic radius and stronger nuclear charge make it easier for the atom to attract bonding electrons.</li>
+              <li><strong>Metallic to non-metallic character:</strong> Metals (Na, Mg, Al) → Metalloid (Si) → Non-metals (P, S, Cl, Ar).</li>
+              <li><strong>Properties of Period 3 Oxides:</strong> Basic oxides (Na₂O, MgO) → <strong>Amphoteric oxide (Al₂O₃)</strong> (reacts with both acids &amp; alkalis) → Acidic oxides (SiO₂, P₄O₁₀, SO₂, Cl₂O₇).</li>
             </ul>
-            <h4>Down a Group (Top → Bottom)</h4>
+
+            <h4>Down a Group (e.g. Group 1 &amp; Group 17)</h4>
             <ul>
-              <li><strong>Number of electron-filled shells increases</strong> → <strong>atomic size increases</strong>.</li>
-              <li>Valence electrons are further from the nucleus, so nuclear attraction on the outermost shell weakens.</li>
+              <li><strong>Atomic size increases:</strong> Each step down adds a new electron-filled shell, increasing the distance between the nucleus and valence electrons.</li>
+              <li><strong>Same chemical properties:</strong> Elements in the same group have the same number of valence electrons.</li>
             </ul>
           </div>
         </div>
 
-        <!-- 2. Group 1 & Group 17 -->
+        <!-- SECTION 2: GROUP 1 & GROUP 17 -->
         <div class="accordion">
           <button class="accordion-head">
             <span>2. Group 1 (Alkali Metals) &amp; Group 17 (Halogens)</span>
             <span class="accordion-chevron">▾</span>
           </button>
           <div class="accordion-body">
-            <table class="mini-table">
-              <thead>
-                <tr>
-                  <th>Feature</th>
-                  <th>Group 1 (Li → K)</th>
-                  <th>Group 17 (F → I)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Valence Electrons</strong></td>
-                  <td>1 (loses 1 e⁻ to form +1 ion)</td>
-                  <td>7 (gains 1 e⁻ to form −1 ion)</td>
-                </tr>
-                <tr>
-                  <td><strong>Reactivity Down the Group</strong></td>
-                  <td><strong>Increases</strong> (larger atom loses 1 e⁻ more easily)</td>
-                  <td><strong>Decreases</strong> (larger atom attracts 1 e⁻ less strongly)</td>
-                </tr>
-                <tr>
-                  <td><strong>Physical State at r.t.p.</strong></td>
-                  <td>Soft silvery solids</td>
-                  <td>F₂, Cl₂ (gas) → Br₂ (liquid) → I₂ (solid)</td>
-                </tr>
-                <tr>
-                  <td><strong>Melting &amp; Boiling Point Trend</strong></td>
-                  <td><strong>Decreases</strong> down the group. Atomic size increases → <strong>metallic bond becomes weaker</strong> → less heat energy needed to overcome it.</td>
-                  <td><strong>Increases</strong> down the group. Molecular size increases → <strong>van der Waals forces become stronger</strong> → more heat energy needed to overcome them.</td>
-                </tr>
-              </tbody>
-            </table>
+            <h4>Reactivity &amp; Physical States</h4>
+            <ul>
+              <li><strong>Group 1 (Li, Na, K):</strong> Reactivity <strong>increases</strong> down the group. More filled shells → larger atomic radius → weaker nuclear attraction on the single valence electron → easier to lose 1 electron to form a +1 ion.</li>
+              <li><strong>Group 17 (F₂, Cl₂, Br₂, I₂):</strong> Reactivity <strong>decreases</strong> down the group. Larger atomic radius → weaker nuclear attraction for an incoming electron → harder to gain 1 electron to form a −1 ion.</li>
+              <li><strong>Group 17 states at room temperature:</strong> F₂ (pale yellow gas) → Cl₂ (greenish-yellow gas) → Br₂ (reddish-brown liquid) → I₂ (purplish-black solid).</li>
+            </ul>
 
+            <h4>Step-by-Step Chain-of-Thought Reasoning: Melting &amp; Boiling Points</h4>
             <div class="ext-grid">
-              <div class="spdf-box" style="border-left:4px solid var(--warn);">
-                <h4 style="margin-top:0;">What is a Metallic Bond?</h4>
-                <p style="font-size:0.86rem;">The strong electrostatic force of attraction between positively charged metal ions (cations) and the "sea" of delocalised valence electrons. As atomic size increases down Group 1, the distance between the positive nucleus and the sea of electrons grows, so the <strong>metallic bond weakens</strong>.</p>
+              <!-- Group 1 Chain of Thought -->
+              <div class="spdf-box" style="border-top:4px solid var(--warn);">
+                <h4 style="margin-top:0;">1. Alkali Metals (Group 1): Why M.P. &amp; B.P. Decrease</h4>
+                <ol class="cot-steps">
+                  <li>
+                    <span class="cot-num" style="background:var(--warn);">1</span>
+                    <div><strong>Identify structure &amp; bonding:</strong> Alkali metals (Li, Na, K, Rb, Cs) consist of positively charged metal ions (M⁺) in a giant lattice surrounded by a "sea" of delocalised valence electrons (1 per atom). Melting/boiling requires overcoming this electrostatic <strong>metallic bond</strong>.</div>
+                  </li>
+                  <li>
+                    <span class="cot-num" style="background:var(--warn);">2</span>
+                    <div><strong>Trace what changes down the group:</strong> Each element adds a new occupied electron shell, increasing atomic/ionic radius and inner-shell shielding (dominating over the increase in nuclear charge).</div>
+                  </li>
+                  <li>
+                    <span class="cot-num" style="background:var(--warn);">3</span>
+                    <div><strong>Connect size to bond strength:</strong> Each atom still contributes only 1 delocalised electron, so the same charge is spread over a larger volume and the distance between the cation centre and delocalised electrons increases → weaker electrostatic attraction.</div>
+                  </li>
+                  <li>
+                    <span class="cot-num" style="background:var(--warn);">4</span>
+                    <div><strong>Link bond strength to M.P. / B.P.:</strong> A weaker metallic bond requires <strong>less thermal energy</strong> to disrupt the lattice (melting) or pull atoms apart (boiling). Therefore, melting and boiling points <strong>decrease</strong> down Group 1.</div>
+                  </li>
+                </ol>
               </div>
-              <div class="spdf-box" style="border-left:4px solid var(--success);">
-                <h4 style="margin-top:0;">What are van der Waals Forces?</h4>
-                <p style="font-size:0.86rem;">Weak intermolecular forces of attraction between neutral covalent molecules (like F₂, Cl₂, Br₂, I₂). As molecular size increases down Group 17, the molecules have more electrons and a larger surface area, making <strong>van der Waals forces stronger</strong>.</p>
+
+              <!-- Group 17 Chain of Thought -->
+              <div class="spdf-box" style="border-top:4px solid var(--success);">
+                <h4 style="margin-top:0;">2. Halogens (Group 17): Why M.P. &amp; B.P. Increase</h4>
+                <ol class="cot-steps">
+                  <li>
+                    <span class="cot-num" style="background:var(--success);">1</span>
+                    <div><strong>Identify structure &amp; bonding:</strong> Halogens exist as non-polar diatomic molecules (F₂, Cl₂, Br₂, I₂). Melting or boiling does <em>not</em> break the strong covalent bond inside each X₂ molecule — it only overcomes weak <strong>intermolecular van der Waals (London dispersion) forces</strong> between intact molecules.</div>
+                  </li>
+                  <li>
+                    <span class="cot-num" style="background:var(--success);">2</span>
+                    <div><strong>Trace what changes down the group:</strong> Going down Group 17, each molecule has more protons, electron shells, and total electrons → larger molecule with a bigger, more diffuse electron cloud.</div>
+                  </li>
+                  <li>
+                    <span class="cot-num" style="background:var(--success);">3</span>
+                    <div><strong>Connect size to force strength:</strong> Larger electron clouds are more polarisable (electrons shift more easily), creating stronger temporary dipoles and inducing stronger dipoles in neighbouring molecules → stronger <strong>van der Waals forces</strong>.</div>
+                  </li>
+                  <li>
+                    <span class="cot-num" style="background:var(--success);">4</span>
+                    <div><strong>Link force strength to M.P. / B.P.:</strong> Stronger intermolecular attractions require <strong>more thermal energy</strong> to pull the molecules apart into a liquid or gas. Therefore, melting and boiling points <strong>increase</strong> down Group 17.</div>
+                  </li>
+                </ol>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 3. Chemical Bonds -->
+        <!-- SECTION 3: CHEMICAL BONDS -->
         <div class="accordion">
           <button class="accordion-head">
             <span>3. Chemical Bonds (Ionic vs Covalent)</span>
@@ -1267,92 +1688,452 @@
           <div class="accordion-body">
             <h4>Formation of Bonds</h4>
             <ul>
-              <li><strong>Ionic Bond:</strong> Transfer of valence electrons from a <strong>metal</strong> atom to a <strong>non-metal</strong> atom, forming positively charged cations and negatively charged anions held together by strong electrostatic forces.</li>
-              <li><strong>Covalent Bond:</strong> Sharing of valence electrons between <strong>non-metal</strong> atoms to achieve a stable duplet or octet arrangement.</li>
+              <li><strong>Ionic Bond:</strong> Transfer of valence electrons from a <strong>metal</strong> atom (forms positive cation) to a <strong>non-metal</strong> atom (forms negative anion), held by strong electrostatic forces in a giant ionic lattice (e.g. NaCl, MgO).</li>
+              <li><strong>Covalent Bond:</strong> Sharing of valence electrons between <strong>non-metal</strong> atoms to form neutral molecules (e.g. H₂O, CO₂, CH₄), held together internally by strong covalent bonds and externally by weak intermolecular van der Waals forces.</li>
             </ul>
 
             <h4>Physical Properties Comparison</h4>
-            <table class="mini-table">
-              <thead>
-                <tr>
-                  <th>Physical Property</th>
-                  <th>Ionic Compounds (e.g. NaCl, MgO)</th>
-                  <th>Covalent Compounds (e.g. CO₂, CH₄, Ethanol)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Melting &amp; Boiling Point</strong></td>
-                  <td><strong>High</strong> — strong electrostatic forces between oppositely charged ions require a lot of heat energy to overcome.</td>
-                  <td><strong>Low</strong> (simple molecules) — weak van der Waals forces between molecules require little heat energy to overcome.</td>
-                </tr>
-                <tr>
-                  <td><strong>Solubility in Water &amp; Organic Solvents</strong></td>
-                  <td>Usually <strong>soluble in water</strong>; <strong>insoluble in organic solvents</strong> (e.g. ethanol, <strong>acetone</strong>, <strong>tetrachloromethane</strong>, hexane).</td>
-                  <td>Usually <strong>insoluble in water</strong>; <strong>soluble in organic solvents</strong> (e.g. ethanol, <strong>acetone</strong>, <strong>tetrachloromethane</strong>, hexane).</td>
-                </tr>
-                <tr>
-                  <td><strong>Electrical Conductivity</strong></td>
-                  <td>Conducts electricity when <strong>molten or aqueous</strong> (ions are free to move). Does <strong>not</strong> conduct in solid state.</td>
-                  <td>Does <strong>not</strong> conduct electricity in any state (made of neutral molecules with no free-moving ions).</td>
-                </tr>
-              </tbody>
-            </table>
+            <div style="overflow-x:auto;">
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>Property</th>
+                    <th>Ionic Compounds (e.g. NaCl, MgO)</th>
+                    <th>Simple Covalent Compounds (e.g. CO₂, CH₄, I₂)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Melting &amp; Boiling Point</strong></td>
+                    <td><strong>High</strong> — large amount of heat energy is needed to overcome strong electrostatic forces between oppositely charged ions.</td>
+                    <td><strong>Low</strong> — small amount of heat energy is needed to overcome weak intermolecular van der Waals forces between molecules.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Electrical Conductivity</strong></td>
+                    <td>Conducts in <strong>molten or aqueous</strong> state (ions are free to move); does <strong>not</strong> conduct in solid state (ions fixed in lattice).</td>
+                    <td>Does <strong>not</strong> conduct in any state (consists of neutral molecules with no free-moving ions). <em>Exception:</em> <strong>Acids</strong> (e.g. HCl) and <strong>ammonia (NH₃)</strong> do conduct electricity when water is present because they ionise in water to produce free-moving ions.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Solubility</strong></td>
+                    <td>Usually <strong>soluble in water</strong>; <strong>insoluble in organic solvents</strong> (e.g. ethanol, hexane, acetone, tetrachloromethane).</td>
+                    <td>Usually <strong>soluble in organic solvents</strong> (e.g. ethanol, hexane, acetone, tetrachloromethane); mostly <strong>insoluble in water</strong>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
+            <h4>Solubility Deep-Dive (Why They Dissolve the Way They Do)</h4>
             <div class="ext-grid">
               <div class="spdf-box" style="border-left:4px solid var(--primary);">
-                <h4 style="margin-top:0;">Solubility Deep-Dive: Ionic Compounds</h4>
-                <p style="font-size:0.85rem;margin-bottom:6px;"><strong>Why soluble in water?</strong> Water is a polar molecule. The slightly negative oxygen end attracts positive cations, and the slightly positive hydrogen end attracts negative anions, pulling the ions apart into solution.</p>
-                <p style="font-size:0.85rem;margin-bottom:6px;"><strong>Why insoluble in organic solvents?</strong> Organic solvents like acetone and tetrachloromethane are non-polar (or weakly polar) and cannot pull apart the strongly bonded ions.</p>
-                <p style="font-size:0.85rem;"><strong>Why are some ionic compounds insoluble in water?</strong> In salts like AgCl, PbSO₄, or BaSO₄, the electrostatic attraction between the ions inside the crystal lattice is stronger than the attraction to water molecules.</p>
+                <h4 style="margin-top:0;">Ionic Compounds</h4>
+                <ul>
+                  <li><strong>Why soluble in water?</strong> Water is a <em>polar</em> solvent (δ⁻ oxygen, δ⁺ hydrogen). Water molecules surround and attract the cations and anions strongly enough to pull them out of the ionic lattice.</li>
+                  <li><strong>Why insoluble in organic solvents?</strong> Organic solvents (like hexane or tetrachloromethane) are non-polar and cannot attract charged ions strongly enough to break the ionic lattice.</li>
+                  <li><strong>Why are some ionic compounds insoluble in water?</strong> In salts like AgCl, BaSO₄, or CaCO₃, the electrostatic attraction between the ions in the lattice is <em>stronger</em> than the attraction between the ions and water molecules, so the lattice stays intact.</li>
+                </ul>
               </div>
+
               <div class="spdf-box" style="border-left:4px solid var(--accent);">
-                <h4 style="margin-top:0;">Solubility Deep-Dive: Covalent Compounds</h4>
-                <p style="font-size:0.85rem;margin-bottom:6px;"><strong>Why soluble in organic solvents?</strong> "Like dissolves like." Non-polar covalent molecules have similar weak van der Waals intermolecular forces to organic solvents like tetrachloromethane and acetone, so they mix easily.</p>
-                <p style="font-size:0.85rem;"><strong>When are they soluble in water?</strong> Some small covalent molecules (like <strong>ethanol</strong>, <strong>ammonia</strong>, and <strong>sugar/glucose</strong>) are soluble in water because they contain polar groups (such as –OH or –NH) that can form <strong>hydrogen bonds</strong> with water molecules.</p>
+                <h4 style="margin-top:0;">Covalent Compounds</h4>
+                <ul>
+                  <li><strong>Why soluble in organic solvents?</strong> Both simple covalent compounds and organic solvents are non-polar (or weakly polar) and interact via similar weak van der Waals forces ("like dissolves like").</li>
+                  <li><strong>When are covalent compounds soluble in water?</strong> Small polar covalent molecules that can form <strong>hydrogen bonds</strong> with water molecules dissolve well in water — for example <strong>ethanol (C₂H₅OH)</strong>, <strong>ammonia (NH₃)</strong>, and <strong>glucose/sugar</strong>.</li>
+                </ul>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 4. Acids, Bases & Salts -->
+        <!-- SECTION 4: ACIDS, BASES & SALTS (CHAPTER 6: 6.1-6.9) -->
         <div class="accordion">
           <button class="accordion-head">
-            <span>4. Acids, Bases &amp; Salts</span>
+            <span>4. Acids, Bases &amp; Salts (Chapter 6: 6.1–6.9)</span>
             <span class="accordion-chevron">▾</span>
           </button>
           <div class="accordion-body">
+            <!-- 6.1 Role of Water & Definitions -->
+            <h4>6.1 Definitions &amp; Role of Water</h4>
+            <div class="ext-grid" style="margin-top:6px;">
+              <div class="spdf-box">
+                <ul style="margin-bottom:0;">
+                  <li><strong>Acid:</strong> A substance that ionises in water to produce <strong>hydrogen ions (H⁺)</strong>.</li>
+                  <li><strong>Base:</strong> A substance that reacts with an acid to produce <strong>salt and water only</strong>.</li>
+                  <li><strong>Alkali:</strong> A <em>soluble</em> base that ionises/dissociates in water to produce <strong>hydroxide ions (OH⁻)</strong>.</li>
+                </ul>
+              </div>
+              <div class="spdf-box" style="border-left:4px solid var(--warn);">
+                <p style="font-size:0.85rem;margin:0;"><strong>Role of Water:</strong> Water is essential for acids and alkalis to ionise and produce free-moving H⁺ or OH⁻ ions. <strong>Dry/glacial acids</strong>, <strong>gaseous ammonia (NH₃)</strong>, and <strong>acids or ammonia dissolved in organic solvents</strong> (e.g. tetrachloromethane, propanone) exist as neutral molecules with <em>no free H⁺ or OH⁻ ions</em>, so they do <strong>not</strong> exhibit acidic or alkaline properties.</p>
+              </div>
+            </div>
+
+            <!-- 6.2 & 6.3 Basicity, pH & Strength -->
+            <h4>6.2–6.3 Basicity, pH Scale &amp; Strength</h4>
             <ul>
-              <li><strong>Acid:</strong> Ionises in water to produce <strong>H⁺ ions</strong> (pH &lt; 7).</li>
-              <li><strong>Alkali (soluble base):</strong> Ionises in water to produce <strong>OH⁻ ions</strong> (pH &gt; 7).</li>
-              <li><strong>Neutralisation:</strong> Acid + Alkali → Salt + Water (H⁺ + OH⁻ → H₂O).</li>
+              <li><strong>Basicity of an Acid:</strong> Maximum number of H⁺ ions produced by one acid molecule in water — <strong>Monoprotic</strong> (HCl, HNO₃, CH₃COOH), <strong>Diprotic</strong> (H₂SO₄), <strong>Triprotic</strong> (H₃PO₄).</li>
             </ul>
+
             <div class="ph-bar">
-              <div style="background:#ef4444;">1–2 Strong Acid</div>
-              <div style="background:#f59e0b;">3–6 Weak Acid</div>
-              <div style="background:#10b981;">7 Neutral</div>
-              <div style="background:#3b82f6;">8–11 Weak Alkali</div>
-              <div style="background:#6366f1;">12–14 Strong Alkali</div>
+              <div style="background:#ef4444;">pH 0–2<br>Strong Acid</div>
+              <div style="background:#f97316;">pH 3–6<br>Weak Acid</div>
+              <div style="background:#10b981;">pH 7<br>Neutral</div>
+              <div style="background:#3b82f6;">pH 8–11<br>Weak Alkali</div>
+              <div style="background:#6366f1;">pH 12–14<br>Strong Alkali</div>
+            </div>
+
+            <div class="spdf-box" style="margin:10px 0;text-align:center;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;font-weight:700;font-size:0.9rem;">
+                <span>pH = −log [H⁺]</span>
+                <span>•</span>
+                <span>pOH = −log [OH⁻]</span>
+                <span>•</span>
+                <span>pH + pOH = 14</span>
+                <span>•</span>
+                <span>[H⁺] = 10<sup>−pH</sup></span>
+              </div>
+            </div>
+
+            <div style="overflow-x:auto;">
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Degree of Ionisation / Dissociation in Water</th>
+                    <th>Common SPM Examples</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Strong Acid</strong></td>
+                    <td>Ionises <strong>completely</strong> → high concentration of H⁺ ions</td>
+                    <td>HCl, HNO₃, H₂SO₄</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Weak Acid</strong></td>
+                    <td>Ionises <strong>partially</strong> → low concentration of H⁺ ions</td>
+                    <td>CH₃COOH (ethanoic acid), H₂CO₃, citric acid</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Strong Alkali</strong></td>
+                    <td>Dissociates <strong>completely</strong> → high concentration of OH⁻ ions</td>
+                    <td>NaOH, KOH</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Weak Alkali</strong></td>
+                    <td>Ionises <strong>partially</strong> → low concentration of OH⁻ ions</td>
+                    <td>Aqueous ammonia, NH₃(aq)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="note-pill" style="margin-top:10px;">
+              <strong>Footnote — Strength vs Concentration:</strong> Strength and concentration are <strong>two separate concepts</strong>. <em>Strength</em> refers to how completely an acid or alkali ionises in water, whereas <em>concentration</em> refers to how much solute is dissolved in a given volume of water. A strong acid can be either concentrated or dilute — <strong>dilute sulphuric acid (H₂SO₄) is still a strong acid</strong>, and <strong>concentrated ethanoic acid (CH₃COOH) is still a weak acid</strong>.
+            </div>
+
+            <!-- 6.4 Chemical Properties -->
+            <h4>6.4 Chemical Properties of Acids &amp; Alkalis</h4>
+            <div class="ext-grid" style="margin-top:6px;">
+              <div class="spdf-box">
+                <h4 style="margin-top:0;">3 Reactions of Acids</h4>
+                <ul style="margin-bottom:0;font-size:0.85rem;">
+                  <li>Acid + Reactive Metal → <strong>Salt + H₂(g)</strong></li>
+                  <li>Acid + Metal Carbonate → <strong>Salt + CO₂(g) + H₂O(l)</strong></li>
+                  <li>Acid + Base (Metal oxide/hydroxide) → <strong>Salt + H₂O(l)</strong></li>
+                </ul>
+              </div>
+              <div class="spdf-box">
+                <h4 style="margin-top:0;">3 Reactions of Alkalis</h4>
+                <ul style="margin-bottom:0;font-size:0.85rem;">
+                  <li>Alkali + Acid → <strong>Salt + H₂O(l)</strong> <em>(Neutralisation)</em></li>
+                  <li>Alkali + Ammonium Salt (heat) → <strong>Salt + NH₃(g) + H₂O(l)</strong></li>
+                  <li>Alkali + Metal Ion(aq) → <strong>Insoluble Metal Hydroxide ppt</strong></li>
+                </ul>
+              </div>
+            </div>
+            <p style="margin-top:8px;font-size:0.86rem;"><strong>Ionic equation for neutralisation:</strong> <code>H⁺(aq) + OH⁻(aq) → H₂O(l)</code></p>
+
+            <!-- 6.5-6.7 Concentration, Dilution & Titration -->
+            <h4>6.5–6.7 Concentration, Dilution &amp; Titration Formulae</h4>
+            <div class="ext-grid" style="margin-top:6px;">
+              <div class="spdf-box" style="display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:center;">
+                <div class="math-eq">
+                  <span>n (mol) =</span>
+                  <span class="frac"><span class="num">M × V (cm³)</span><span class="den">1000</span></span>
+                </div>
+                <div style="font-size:0.85rem;font-weight:700;">Concentration (g dm⁻³) = Molarity (mol dm⁻³) × Molar Mass</div>
+              </div>
+              <div class="spdf-box" style="display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:center;">
+                <div style="font-size:0.88rem;font-weight:700;">Dilution (moles of solute unchanged): &nbsp; M₁V₁ = M₂V₂</div>
+                <div class="math-eq">
+                  <span>Titration:</span>
+                  <span class="frac"><span class="num">M<sub>a</sub>V<sub>a</sub></span><span class="den">M<sub>b</sub>V<sub>b</sub></span></span>
+                  <span>=</span>
+                  <span class="frac"><span class="num">a</span><span class="den">b</span></span>
+                </div>
+              </div>
+            </div>
+            <p style="margin-top:8px;font-size:0.84rem;color:var(--text-muted);"><strong>Equivalence point</strong> = theoretical point where all H⁺ and OH⁻ have reacted stoichiometrically. <strong>End point</strong> = experimental point when the indicator changes colour.</p>
+
+            <!-- 6.8-6.9 Salts -->
+            <h4>6.8–6.9 Salt Solubility &amp; Preparation Methods</h4>
+            <div style="overflow-x:auto;">
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>Salt Type</th>
+                    <th>Solubility Rule</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Nitrates (NO₃⁻) &amp; ANaK (NH₄⁺, Na⁺, K⁺)</strong></td><td><strong>ALL soluble</strong></td></tr>
+                  <tr><td><strong>Chlorides (Cl⁻)</strong></td><td>All soluble <em>except</em> <strong>PbCl₂, AgCl</strong> (and Hg₂Cl₂)</td></tr>
+                  <tr><td><strong>Sulphates (SO₄²⁻)</strong></td><td>All soluble <em>except</em> <strong>PbSO₄, BaSO₄, CaSO₄</strong></td></tr>
+                  <tr><td><strong>Carbonates (CO₃²⁻)</strong></td><td>All <strong>insoluble</strong> <em>except</em> <strong>ANaK</strong> (Na₂CO₃, K₂CO₃, (NH₄)₂CO₃)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="overflow-x:auto;margin-top:10px;">
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>Category of Salt</th>
+                    <th>Preparation Method &amp; Key Steps</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Soluble ANaK Salts</strong><br><em>(e.g. NaCl, KNO₃, NH₄Cl)</em></td>
+                    <td><strong>Titration (Acid + Alkali):</strong> Find exact volume with indicator → repeat without indicator → evaporate gently to ⅓ volume → cool to crystallise.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Soluble Non-ANaK Salts</strong><br><em>(e.g. CuSO₄, MgCl₂, Zn(NO₃)₂)</em></td>
+                    <td><strong>Acid + Excess Insoluble Solid</strong> (metal, metal oxide, or metal carbonate) → filter off excess solid → evaporate filtrate to ⅓ volume → cool to crystallise.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Insoluble Salts</strong><br><em>(e.g. PbI₂, AgCl, BaSO₄, CaCO₃)</em></td>
+                    <td><strong>Precipitation (Double Decomposition):</strong> Mix two aqueous solutions containing the required cation and anion → filter precipitate → rinse with distilled water &amp; dry.</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
 
-        <!-- 5. Rate of Reaction -->
+        <!-- SECTION 5: RATE OF REACTION (CHAPTER 7: 7.1, 7.2 & 7.4) -->
         <div class="accordion">
           <button class="accordion-head">
-            <span>5. Rate of Reaction (Collision Theory)</span>
+            <span>5. Rate of Reaction (Chapter 7: 7.1, 7.2 &amp; 7.4)</span>
             <span class="accordion-chevron">▾</span>
           </button>
           <div class="accordion-body">
-            <p style="margin-top:10px;">A reaction occurs when reactant particles collide with the <strong>correct orientation</strong> and energy ≥ <strong>activation energy (E<sub>a</sub>)</strong> (effective collision).</p>
-            <h4>5 Factors That Increase Rate of Reaction</h4>
+            <h4>7.1 Determining Rate of Reaction</h4>
+            <p>The <strong>rate of reaction</strong> is the change in the amount of reactants or products per unit time. <em>Shorter time taken → higher rate of reaction (fast); longer time taken → lower rate (slow).</em></p>
+
+            <div class="ext-grid" style="margin-top:10px;">
+              <div class="spdf-box" style="display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;">
+                <div class="math-eq">
+                  <span>Rate of Reaction =</span>
+                  <span class="frac"><span class="num">Δ Amount of Reactant or Product</span><span class="den">Δ Time</span></span>
+                </div>
+                <div style="font-size:0.8rem;color:var(--text-muted);text-align:center;">
+                  <strong>Common Units:</strong> Gas → cm³ s⁻¹ or dm³ s⁻¹ &nbsp;|&nbsp; Solid → g s⁻¹ &nbsp;|&nbsp; Solution → mol dm⁻³ s⁻¹
+                </div>
+              </div>
+              <div class="spdf-box" style="display:flex;flex-direction:column;gap:8px;justify-content:center;">
+                <div class="math-eq" style="justify-content:flex-start;font-size:0.86rem;">
+                  <span>Overall Avg Rate =</span>
+                  <span class="frac"><span class="num">Total volume of gas (max)</span><span class="den">Total time taken to complete</span></span>
+                </div>
+                <div class="math-eq" style="justify-content:flex-start;font-size:0.86rem;">
+                  <span>Avg Rate (t₁ to t₂) =</span>
+                  <span class="frac"><span class="num">V₂ − V₁</span><span class="den">t₂ − t₁</span></span>
+                </div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">Average rate uses a time interval (can be calculated from a table alone).</div>
+              </div>
+            </div>
+
+            <h4>Instantaneous Rate (Tangent Gradient Method)</h4>
+            <p style="font-size:0.87rem;">The <strong>instantaneous rate</strong> is the exact rate at a specific time <em>t</em>. It can only be found from the graph by drawing a tangent to the curve at time <em>t</em>:</p>
+
+            <!-- 3-Step Instantaneous Rate Visual Diagram -->
+            <div class="tangent-steps-grid">
+              <!-- Step 1 -->
+              <div class="tangent-step-card">
+                <span class="tangent-step-badge">Step 1</span>
+                <div class="tangent-step-desc">Draw a tangent to the curve at time <em>t</em>.</div>
+                <svg class="tangent-svg" viewBox="0 0 260 175" xmlns="http://www.w3.org/2000/svg" aria-label="Step 1: Draw tangent to curve at time t">
+                  <defs>
+                    <marker id="arr1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+                    </marker>
+                  </defs>
+                  <!-- Axes -->
+                  <line x1="42" y1="142" x2="240" y2="142" stroke="currentColor" stroke-width="2" marker-end="url(#arr1)"/>
+                  <line x1="42" y1="142" x2="42" y2="16" stroke="currentColor" stroke-width="2" marker-end="url(#arr1)"/>
+                  <!-- Curve -->
+                  <path d="M 42 142 Q 66 56 122 50 L 222 50" fill="none" stroke="#0ea5e9" stroke-width="2.6"/>
+                  <!-- Tangent at t (x=90, y=64) -->
+                  <line x1="46" y1="104" x2="140" y2="20" stroke="#ec4899" stroke-width="2" stroke-dasharray="5,3"/>
+                  <!-- Vertical dashed line to t -->
+                  <line x1="90" y1="64" x2="90" y2="142" stroke="#ec4899" stroke-width="1.5" stroke-dasharray="4,3"/>
+                  <circle cx="90" cy="64" r="3.5" fill="#ec4899"/>
+                  <!-- Labels -->
+                  <text x="148" y="34" fill="currentColor" font-size="11" font-weight="700">← Tangent</text>
+                  <text x="30" y="148" fill="currentColor" font-size="11" font-weight="700">0</text>
+                  <text x="87" y="156" fill="currentColor" font-size="12" font-style="italic" font-weight="700">t</text>
+                  <text x="140" y="168" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle">Time (s)</text>
+                  <text x="14" y="80" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(-90 14 80)">Volume of gas (cm³)</text>
+                </svg>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="tangent-step-card">
+                <span class="tangent-step-badge">Step 2</span>
+                <div class="tangent-step-desc">Use the tangent to complete a right-angled triangle.</div>
+                <svg class="tangent-svg" viewBox="0 0 260 175" xmlns="http://www.w3.org/2000/svg" aria-label="Step 2: Complete right-angled triangle using tangent">
+                  <defs>
+                    <marker id="arr2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+                    </marker>
+                  </defs>
+                  <!-- Axes -->
+                  <line x1="42" y1="142" x2="240" y2="142" stroke="currentColor" stroke-width="2" marker-end="url(#arr2)"/>
+                  <line x1="42" y1="142" x2="42" y2="16" stroke="currentColor" stroke-width="2" marker-end="url(#arr2)"/>
+                  <!-- Curve -->
+                  <path d="M 42 142 Q 66 56 122 50 L 222 50" fill="none" stroke="#0ea5e9" stroke-width="2.6"/>
+                  <!-- Tangent & Right Triangle -->
+                  <polygon points="52,99 130,29 130,99" fill="rgba(236,72,153,0.12)" stroke="#ec4899" stroke-width="1.8" stroke-dasharray="5,3"/>
+                  <!-- Right angle box -->
+                  <polyline points="120,99 120,89 130,89" fill="none" stroke="#ec4899" stroke-width="1.6"/>
+                  <!-- Vertical line to t -->
+                  <line x1="90" y1="64" x2="90" y2="142" stroke="#ec4899" stroke-width="1.4" stroke-dasharray="4,3"/>
+                  <circle cx="90" cy="64" r="3.5" fill="#ec4899"/>
+                  <!-- Labels -->
+                  <text x="30" y="148" fill="currentColor" font-size="11" font-weight="700">0</text>
+                  <text x="87" y="156" fill="currentColor" font-size="12" font-style="italic" font-weight="700">t</text>
+                  <text x="140" y="168" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle">Time (s)</text>
+                  <text x="14" y="80" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(-90 14 80)">Volume of gas (cm³)</text>
+                </svg>
+                <div class="tangent-tip">💡 <strong>Accuracy Tip:</strong> The triangle can be drawn in various sizes — the <strong>bigger the triangle</strong>, the more accurate your tangent gradient calculation!</div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="tangent-step-card full-span">
+                <span class="tangent-step-badge">Step 3</span>
+                <div class="tangent-step-desc">Read two clear points on the tangent (not on the curve!) and calculate the gradient.</div>
+                <div class="tangent-step3-inner">
+                  <svg class="tangent-svg" style="max-width:270px;margin:0;" viewBox="0 0 270 180" xmlns="http://www.w3.org/2000/svg" aria-label="Step 3: Calculate gradient of tangent">
+                    <defs>
+                      <marker id="arr3" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+                      </marker>
+                    </defs>
+                    <!-- Axes -->
+                    <line x1="46" y1="144" x2="250" y2="144" stroke="currentColor" stroke-width="2" marker-end="url(#arr3)"/>
+                    <line x1="46" y1="144" x2="46" y2="16" stroke="currentColor" stroke-width="2" marker-end="url(#arr3)"/>
+                    <!-- Curve -->
+                    <path d="M 46 144 Q 70 58 128 52 L 232 52" fill="none" stroke="#0ea5e9" stroke-width="2.6"/>
+                    <!-- Tangent Triangle -->
+                    <polygon points="62,96 138,28 138,96" fill="rgba(236,72,153,0.12)" stroke="#ec4899" stroke-width="1.8" stroke-dasharray="5,3"/>
+                    <polyline points="128,96 128,86 138,86" fill="none" stroke="#ec4899" stroke-width="1.6"/>
+                    <!-- Guide lines to axes -->
+                    <line x1="46" y1="28" x2="138" y2="28" stroke="#ec4899" stroke-width="1.3" stroke-dasharray="3,3"/>
+                    <line x1="46" y1="96" x2="62" y2="96" stroke="#ec4899" stroke-width="1.3" stroke-dasharray="3,3"/>
+                    <line x1="62" y1="96" x2="62" y2="144" stroke="#ec4899" stroke-width="1.3" stroke-dasharray="3,3"/>
+                    <line x1="98" y1="64" x2="98" y2="144" stroke="#ec4899" stroke-width="1.3" stroke-dasharray="3,3"/>
+                    <line x1="138" y1="96" x2="138" y2="144" stroke="#ec4899" stroke-width="1.3" stroke-dasharray="3,3"/>
+                    <circle cx="98" cy="64" r="3.5" fill="#ec4899"/>
+                    <!-- Axis Ticks & Labels -->
+                    <text x="34" y="32" fill="currentColor" font-size="11" font-style="italic" font-weight="700" text-anchor="end">V₂</text>
+                    <text x="34" y="100" fill="currentColor" font-size="11" font-style="italic" font-weight="700" text-anchor="end">V₁</text>
+                    <text x="36" y="150" fill="currentColor" font-size="11" font-weight="700">0</text>
+                    <text x="62" y="158" fill="currentColor" font-size="11" font-style="italic" font-weight="700" text-anchor="middle">t₁</text>
+                    <text x="98" y="158" fill="currentColor" font-size="11" font-style="italic" font-weight="700" text-anchor="middle">t</text>
+                    <text x="138" y="158" fill="currentColor" font-size="11" font-style="italic" font-weight="700" text-anchor="middle">t₂</text>
+                    <text x="148" y="174" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle">Time (s)</text>
+                    <text x="14" y="82" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(-90 14 82)">Volume of gas (cm³)</text>
+                  </svg>
+
+                  <div class="tangent-formula-box">
+                    <div><strong>Rate of reaction at time <em>t</em></strong></div>
+                    <div>= Gradient of the tangent at time <em>t</em></div>
+                    <div class="math-eq" style="justify-content:flex-start;">
+                      <span>=</span>
+                      <span class="frac"><span class="num">ΔV</span><span class="den">Δt</span></span>
+                      <span>=</span>
+                      <span class="frac"><span class="num">V₂ − V₁</span><span class="den">t₂ − t₁</span></span>
+                      <span>cm³ s⁻¹</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="note-pill" style="margin-bottom:12px;">
+              <strong>Why does the rate of reaction decrease with time?</strong> At the start, there are many reactant particles, so collisions occur frequently (steep slope). As the reaction progresses, reactant particles are converted into products → fewer reactant particles remain → fewer collisions per unit time → slope flattens and becomes <strong>0</strong> when the reaction stops.
+            </div>
+
+            <h4>7.2 &amp; 7.4 Collision Theory &amp; Activation Energy (Eₐ)</h4>
             <ul>
-              <li><strong>Smaller size of solid reactant</strong> → larger total surface area exposed for collision.</li>
-              <li><strong>Higher concentration</strong> → more particles per unit volume.</li>
-              <li><strong>Higher temperature</strong> → particles move faster with higher kinetic energy.</li>
-              <li><strong>Presence of a catalyst</strong> → provides an alternative pathway with lower activation energy (E<sub>a</sub>).</li>
-              <li><strong>Higher pressure</strong> (gases only) → gas particles are closer together.</li>
+              <li><strong>Collision Theory:</strong> Reactant particles must collide to react. The rate of reaction depends on the <strong>frequency of effective collisions</strong> (number of effective collisions per unit time).</li>
+              <li><strong>Two Conditions for an Effective Collision:</strong>
+                (1) Particles must collide with energy <strong>equal to or greater than the activation energy (Eₐ)</strong>, AND
+                (2) Particles must collide in the <strong>correct orientation</strong> to break reactant bonds.
+              </li>
+              <li><strong>Activation Energy (Eₐ):</strong> Minimum energy barrier required to start a reaction. On an <strong>Energy Profile Diagram</strong>, a catalyst lowers the peak (Eₐ) without changing the energy of the reactants or products (overlay both catalysed and uncatalysed curves on the same axes).</li>
             </ul>
+
+            <h4>Factors Affecting Rate of Reaction (Collision Theory Chain-of-Thought)</h4>
+            <div style="overflow-x:auto;">
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>Factor</th>
+                    <th>Relevant SPM Reaction(s)</th>
+                    <th>What Changes?</th>
+                    <th>Collision Theory Chain-of-Thought (Full SPM Marks)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Size of Solid Reactant</strong><br><em>(Total Surface Area)</em></td>
+                    <td><code>CaCO₃ + 2HCl → CaCl₂ + CO₂ + H₂O</code><br><em>(large vs small marble chips)</em><br><code>Zn + 2HCl → ZnCl₂ + H₂</code><br><em>(zinc granules vs powder)</em></td>
+                    <td>Smaller size → <strong>larger total exposed surface area</strong></td>
+                    <td>Exposes more reactant particles to collisions → frequency of collisions increases → frequency of <strong>effective collisions</strong> increases → rate of reaction increases.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Concentration</strong><br><em>(Solutions)</em></td>
+                    <td><code>Na₂S₂O₃ + H₂SO₄ → Na₂SO₄ + S + SO₂ + H₂O</code><br><em>(concentration of sodium thiosulphate)</em></td>
+                    <td>Higher concentration → <strong>more reactant particles per unit volume</strong></td>
+                    <td>Particles are closer together → frequency of collisions increases → frequency of <strong>effective collisions</strong> increases → rate of reaction increases.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Pressure</strong><br><em>(Gases only)</em></td>
+                    <td>Haber Process: <code>N₂(g) + 3H₂(g) ⇌ 2NH₃(g)</code></td>
+                    <td>Higher pressure → <strong>more gas particles per unit volume</strong></td>
+                    <td>Gas molecules are compressed closer together → frequency of collisions increases → frequency of <strong>effective collisions</strong> increases → rate of reaction increases.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Temperature</strong></td>
+                    <td><code>Na₂S₂O₃ + H₂SO₄ → Na₂SO₄ + S + SO₂ + H₂O</code><br><em>(different temperatures)</em></td>
+                    <td>Higher temperature → <strong>higher average kinetic energy (KE)</strong> of particles</td>
+                    <td>Particles move faster → frequency of collisions increases; <em>and</em> more particles achieve energy ≥ Eₐ (Maxwell-Boltzmann curve shifts) → frequency of <strong>effective collisions</strong> increases → rate increases.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Catalyst</strong></td>
+                    <td><strong>MnO₂</strong> catalyses:<br><code>2H₂O₂ → 2H₂O + O₂</code><br><strong>CuSO₄</strong> catalyses:<br><code>Zn + H₂SO₄ → ZnSO₄ + H₂</code></td>
+                    <td>Provides an <strong>alternative pathway with lower activation energy (Eₐ)</strong></td>
+                    <td>More colliding particles now have energy ≥ the lower Eₐ → frequency of <strong>effective collisions</strong> increases → rate increases. <em>(Catalyst does not change the products or total yield.)</em></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+              <a href="https://lab.concord.org/embeddable.html#interactives/sam/chemical-reactions/2-concentration-and-reaction-rate.json" target="_blank" rel="noopener" class="detail-link-btn" style="text-decoration:none;margin-top:0;">🧪 Sim: Concentration &amp; Rate ↗</a>
+              <a href="https://lab.concord.org/embeddable.html#interactives/sam/chemical-reactions/3-temperature-and-reaction-rate.json" target="_blank" rel="noopener" class="detail-link-btn" style="text-decoration:none;margin-top:0;">🌡️ Sim: Temperature &amp; Rate ↗</a>
+            </div>
           </div>
         </div>
       </div>
@@ -1360,12 +2141,21 @@
 
     <!-- 3. INTERACTIVE QUIZ -->
     <section id="quiz" class="section">
-      <h2 class="section-title">Interactive Quiz: Periodic Table Trends</h2>
-      <p class="section-sub">Test your Form 4 SPM understanding with instant feedback and explanations.</p>
+      <h2 class="section-title">Interactive Quiz (SPM Form 4 Chemistry)</h2>
+      <p class="section-sub">Filter by topic or take all 24 questions with instant feedback — unlock Chemistry Badges as you master each topic!</p>
+
+      <div class="topic-filter-bar" id="quizTopicBar">
+        <button class="topic-pill active" data-topic="all">All Topics (24)</button>
+        <button class="topic-pill" data-topic="periodic">⚛️ Periodic Table (10)</button>
+        <button class="topic-pill" data-topic="bonds">🔗 Chemical Bonds (3)</button>
+        <button class="topic-pill" data-topic="acids">🧪 Acids, Bases &amp; Salts (6)</button>
+        <button class="topic-pill" data-topic="rate">⚡ Rate of Reaction (5)</button>
+      </div>
 
       <div class="card">
         <div class="quiz-top">
-          <span class="badge" id="quizScoreBadge">Score: 0 / 10</span>
+          <span class="badge" id="quizScoreBadge">Score: 0 / 24</span>
+          <span class="badge" id="quizStreakBadge" style="background:var(--warn-soft);color:var(--text);">🔥 Streak: 0</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="quizProgress"></div>
@@ -1376,33 +2166,74 @@
 
     <!-- 4. FLASHCARDS -->
     <section id="flashcards" class="section">
-      <h2 class="section-title">SPM Chemistry Flashcards</h2>
-      <p class="section-sub">Tap a card to flip between the term and its Form 4 KSSM DLP definition.</p>
+      <h2 class="section-title">Flashcards</h2>
+      <p class="section-sub">Filter by topic and click a card to review 24 key SPM Chemistry definitions. Flip 10 unique cards to unlock the Flashcard Alchemist badge!</p>
+
+      <div class="topic-filter-bar" id="flashTopicBar" style="justify-content:center;">
+        <button class="topic-pill active" data-topic="all">All Topics (24)</button>
+        <button class="topic-pill" data-topic="periodic">⚛️ Periodic Table (6)</button>
+        <button class="topic-pill" data-topic="bonds">🔗 Chemical Bonds (5)</button>
+        <button class="topic-pill" data-topic="acids">🧪 Acids, Bases &amp; Salts (6)</button>
+        <button class="topic-pill" data-topic="rate">⚡ Rate of Reaction (7)</button>
+      </div>
 
       <div class="flash-wrap">
-        <div class="flash-counter" id="flashCounter">Card 1 of 9</div>
+        <div class="flash-counter" id="flashCounter">Card 1 of 24</div>
+
         <div class="flash-scene">
           <div class="flash-card" id="flashCard">
-            <div class="flash-face">
+            <div class="flash-face flash-front">
               <span class="flash-tag">Term</span>
-              <div class="flash-term" id="flashTerm"></div>
-              <div class="flash-hint">Click or tap to reveal definition</div>
+              <div class="flash-term" id="flashTerm">Proton Number</div>
+              <div class="flash-hint">Tap card to reveal definition</div>
             </div>
             <div class="flash-face flash-back">
               <span class="flash-tag">Definition</span>
               <div class="flash-def" id="flashDef"></div>
-              <div class="flash-hint">Click or tap to flip back</div>
+              <div class="flash-hint">Tap card to flip back</div>
             </div>
           </div>
         </div>
+
         <div class="flash-controls">
           <button class="secondary-btn" id="prevCard">← Previous</button>
-          <button class="primary-btn" id="flipCardBtn">🔄 Flip Card</button>
+          <button class="primary-btn" id="flipCardBtn">Flip Card</button>
           <button class="secondary-btn" id="nextCard">Next →</button>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- CHEMISTRY BADGE SHELF MODAL -->
+  <div class="badge-modal-backdrop" id="badgeModal" role="dialog" aria-modal="true" aria-labelledby="badgeModalTitle">
+    <div class="badge-modal">
+      <div class="badge-modal-head">
+        <div>
+          <h3 id="badgeModalTitle" style="font-size:1.2rem;font-weight:800;">🏆 Chemistry Badge Shelf</h3>
+          <p id="badgeModalSub" style="font-size:0.82rem;color:var(--text-muted);">Collect all 9 SPM Chemistry badges as you explore, flip cards, and ace quizzes!</p>
+        </div>
+        <button type="button" class="badge-close-btn" id="closeBadgeModal" aria-label="Close">✕</button>
+      </div>
+      <div class="progress-track" style="margin-bottom:4px;">
+        <div class="progress-fill" id="badgeModalProgress" style="width:0%;"></div>
+      </div>
+      <div class="badge-name-row">
+        <label for="badgeStudentName">Your Name (for PNG download):</label>
+        <input type="text" id="badgeStudentName" class="badge-name-input" placeholder="e.g. Aina Sofea (4 Sains 1)" maxlength="40" />
+      </div>
+      <div class="badge-grid" id="badgeGrid"></div>
+      <div class="badge-modal-foot">
+        <span>Saved automatically on this device.</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="button" class="primary-btn" id="downloadAllBadgesBtn" style="padding:7px 14px;font-size:0.8rem;">📥 Download Collection (PNG)</button>
+          <button type="button" class="secondary-btn" id="resetBadgesBtn" style="padding:6px 12px;font-size:0.78rem;">Reset Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BADGE UNLOCK TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script>
     // ---------- THEME TOGGLE ----------
@@ -1545,6 +2376,7 @@
 
           cell.addEventListener('click', () => {
             selectedSym = el.sym;
+            trackElementExplored(el.sym);
             renderGrid();
             renderDetail(el);
           });
@@ -1668,16 +2500,429 @@
       });
     });
 
+    // ---------- CHEMISTRY BADGES SYSTEM ----------
+    const BADGE_STORAGE_KEY = 'chemquest_spm_badges_v1';
+    const BADGE_DEFS = [
+      { id: 'period_pro', icon: '⚛️', name: 'Period Pro', desc: 'Score 80%+ on all Periodic Table quiz questions.' },
+      { id: 'bond_builder', icon: '🔗', name: 'Bond Builder', desc: 'Score 80%+ on all Chemical Bonds quiz questions.' },
+      { id: 'ph_master', icon: '🧪', name: 'pH Master', desc: 'Score 80%+ on all Acids, Bases & Salts quiz questions.' },
+      { id: 'catalyst_champion', icon: '⚡', name: 'Catalyst Champion', desc: 'Score 80%+ on all Rate of Reaction quiz questions.' },
+      { id: 'lab_apprentice', icon: '🔬', name: 'Lab Apprentice', desc: 'Complete your first quiz session.' },
+      { id: 'noble_gas', icon: '🏅', name: 'Noble Gas', desc: 'Achieve inert perfection — score 100% on any quiz!' },
+      { id: 'flashcard_alchemist', icon: '🗂️', name: 'Flashcard Alchemist', desc: 'Flip through 10 different flashcards.' },
+      { id: 'activation_energy', icon: '🔥', name: 'Activation Energy', desc: 'Get 5 quiz questions correct in a row.' },
+      { id: 'element_explorer', icon: '🧭', name: 'Element Explorer', desc: 'Inspect 10 different elements in the Periodic Table.' }
+    ];
+
+    function loadBadgeState() {
+      try {
+        const raw = localStorage.getItem(BADGE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            unlocked: Array.isArray(parsed.unlocked) ? parsed.unlocked : [],
+            exploredElements: Array.isArray(parsed.exploredElements) ? parsed.exploredElements : ['Na'],
+            flippedCards: Array.isArray(parsed.flippedCards) ? parsed.flippedCards : [],
+            studentName: typeof parsed.studentName === 'string' ? parsed.studentName : ''
+          };
+        }
+      } catch (e) {}
+      return { unlocked: [], exploredElements: ['Na'], flippedCards: [], studentName: '' };
+    }
+
+    let badgeState = loadBadgeState();
+
+    function saveBadgeState() {
+      try {
+        localStorage.setItem(BADGE_STORAGE_KEY, JSON.stringify(badgeState));
+      } catch (e) {}
+    }
+
+    function showBadgeToast(badge) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'badge-toast';
+      toast.innerHTML = `
+        <div style="font-size:1.75rem;line-height:1;">${badge.icon}</div>
+        <div>
+          <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:var(--primary-dark);">🎉 Badge Unlocked!</div>
+          <div style="font-size:0.92rem;font-weight:800;">${badge.name}</div>
+          <div style="font-size:0.76rem;color:var(--text-muted);">${badge.desc}</div>
+        </div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        toast.style.transition = 'all 0.28s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    function updateBadgeUI() {
+      const countLabel = document.getElementById('badgeCountLabel');
+      const modalProgress = document.getElementById('badgeModalProgress');
+      const modalSub = document.getElementById('badgeModalSub');
+      const grid = document.getElementById('badgeGrid');
+      const total = BADGE_DEFS.length;
+      const earned = badgeState.unlocked.length;
+
+      if (countLabel) countLabel.textContent = `${earned}/${total}`;
+      if (modalProgress) modalProgress.style.width = `${(earned / total) * 100}%`;
+      if (modalSub) modalSub.textContent = `${earned} of ${total} Chemistry Badges unlocked — keep studying to collect them all!`;
+
+      if (grid) {
+        grid.innerHTML = BADGE_DEFS.map(b => {
+          const isUnlocked = badgeState.unlocked.includes(b.id);
+          let extraProgress = '';
+          if (!isUnlocked && b.id === 'element_explorer') {
+            extraProgress = ` (${badgeState.exploredElements.length}/10)`;
+          } else if (!isUnlocked && b.id === 'flashcard_alchemist') {
+            extraProgress = ` (${badgeState.flippedCards.length}/10)`;
+          }
+          const dlBtn = isUnlocked
+            ? `<button type="button" class="badge-dl-btn" data-dl-badge="${b.id}" title="Download this badge as PNG">⬇ Save PNG</button>`
+            : '';
+          return `
+            <div class="badge-item ${isUnlocked ? 'unlocked' : 'locked'}">
+              <div class="badge-icon">${b.icon}</div>
+              <div class="badge-name">${b.name}</div>
+              <div class="badge-desc">${b.desc}${extraProgress}</div>
+              <div>
+                <span class="badge-status">${isUnlocked ? '✓ Unlocked' : '🔒 Locked'}</span>
+                ${dlBtn}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const dlAllBtn = document.getElementById('downloadAllBadgesBtn');
+      if (dlAllBtn) {
+        dlAllBtn.disabled = earned === 0;
+        dlAllBtn.style.opacity = earned === 0 ? '0.5' : '1';
+        dlAllBtn.style.cursor = earned === 0 ? 'not-allowed' : 'pointer';
+      }
+    }
+
+    // Helper: draw rounded rectangle on canvas
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // Helper: wrap centered text on canvas
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let currY = y;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + ' ';
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, currY);
+          line = words[i] + ' ';
+          currY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, currY);
+      return currY;
+    }
+
+    function triggerCanvasDownload(canvas, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function downloadSingleBadge(badgeId) {
+      const badge = BADGE_DEFS.find(b => b.id === badgeId);
+      if (!badge) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 640;
+      canvas.height = 760;
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Outer gradient border card
+      const grad = ctx.createLinearGradient(0, 0, 640, 760);
+      grad.addColorStop(0, '#0ea5e9');
+      grad.addColorStop(1, '#6366f1');
+      drawRoundRect(ctx, 24, 24, 592, 712, 32);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Inner dark surface
+      drawRoundRect(ctx, 34, 34, 572, 692, 26);
+      ctx.fillStyle = '#131c31';
+      ctx.fill();
+
+      // Top header pill
+      drawRoundRect(ctx, 170, 68, 300, 38, 19);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+      ctx.fill();
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '700 17px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('CHEMQUEST SPM • BADGE', 320, 93);
+
+      // Emblem Circle
+      ctx.beginPath();
+      ctx.arc(320, 235, 96, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.16)';
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = grad;
+      ctx.stroke();
+
+      // Emoji Icon
+      ctx.font = '88px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(badge.icon, 320, 240);
+      ctx.textBaseline = 'alphabetic';
+
+      // Badge Title
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '800 38px Inter, system-ui, sans-serif';
+      ctx.fillText(badge.name, 320, 392);
+
+      // Description
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 22px Inter, system-ui, sans-serif';
+      drawWrappedText(ctx, badge.desc, 320, 442, 460, 32);
+
+      // Divider
+      ctx.strokeStyle = '#263554';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(90, 535);
+      ctx.lineTo(550, 535);
+      ctx.stroke();
+
+      // Awarded To
+      const student = (badgeState.studentName || '').trim();
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 17px Inter, system-ui, sans-serif';
+      ctx.fillText(student ? 'AWARDED TO' : 'UNLOCKED IN', 320, 578);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '800 26px Inter, system-ui, sans-serif';
+      ctx.fillText(student || 'Form 4 DLP Chemistry', 320, 616);
+
+      // Date footer
+      const dateStr = new Date().toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' });
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 16px Inter, system-ui, sans-serif';
+      ctx.fillText(`Verified • ${dateStr}`, 320, 680);
+
+      triggerCanvasDownload(canvas, `chemquest-badge-${badge.id}.png`);
+    }
+
+    function downloadBadgeCollection() {
+      const earned = badgeState.unlocked.length;
+      if (earned === 0) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 960;
+      canvas.height = 820;
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#0b1120';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Header Banner
+      const grad = ctx.createLinearGradient(0, 0, 960, 160);
+      grad.addColorStop(0, '#0ea5e9');
+      grad.addColorStop(1, '#6366f1');
+      drawRoundRect(ctx, 28, 24, 904, 132, 22);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 32px Inter, system-ui, sans-serif';
+      ctx.fillText('🏆 ChemQuest SPM — Badge Collection', 56, 78);
+
+      const student = (badgeState.studentName || '').trim();
+      const dateStr = new Date().toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' });
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.font = '600 18px Inter, system-ui, sans-serif';
+      ctx.fillText(
+        `${student ? 'Student: ' + student + '  •  ' : ''}Form 4 KSSM DLP Chemistry  •  ${dateStr}`,
+        56,
+        118
+      );
+
+      // Score Pill on Banner
+      drawRoundRect(ctx, 760, 56, 146, 64, 16);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.32)';
+      ctx.fill();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 26px Inter, system-ui, sans-serif';
+      ctx.fillText(`${earned} / ${BADGE_DEFS.length}`, 833, 97);
+
+      // 3x3 Badge Grid
+      const startX = 28;
+      const startY = 180;
+      const cardW = 288;
+      const cardH = 188;
+      const gap = 20;
+
+      BADGE_DEFS.forEach((b, idx) => {
+        const col = idx % 3;
+        const row = Math.floor(idx / 3);
+        const x = startX + col * (cardW + gap);
+        const y = startY + row * (cardH + gap);
+        const isUnlocked = badgeState.unlocked.includes(b.id);
+
+        drawRoundRect(ctx, x, y, cardW, cardH, 18);
+        ctx.fillStyle = isUnlocked ? '#16233d' : '#111827';
+        ctx.fill();
+        ctx.lineWidth = isUnlocked ? 2.5 : 1.5;
+        ctx.strokeStyle = isUnlocked ? '#38bdf8' : '#263554';
+        ctx.stroke();
+
+        ctx.save();
+        if (!isUnlocked) ctx.globalAlpha = 0.42;
+
+        ctx.textAlign = 'center';
+        ctx.font = '44px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+        ctx.fillText(b.icon, x + cardW / 2, y + 62);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '800 18px Inter, system-ui, sans-serif';
+        ctx.fillText(b.name, x + cardW / 2, y + 96);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 13px Inter, system-ui, sans-serif';
+        drawWrappedText(ctx, b.desc, x + cardW / 2, y + 120, cardW - 30, 17);
+
+        ctx.fillStyle = isUnlocked ? '#34d399' : '#64748b';
+        ctx.font = '700 13px Inter, system-ui, sans-serif';
+        ctx.fillText(isUnlocked ? '✓ UNLOCKED' : '🔒 LOCKED', x + cardW / 2, y + 168);
+
+        ctx.restore();
+      });
+
+      triggerCanvasDownload(canvas, 'chemquest-spm-badge-collection.png');
+    }
+
+    function unlockBadge(id) {
+      if (badgeState.unlocked.includes(id)) return;
+      const def = BADGE_DEFS.find(b => b.id === id);
+      if (!def) return;
+      badgeState.unlocked.push(id);
+      saveBadgeState();
+      updateBadgeUI();
+      showBadgeToast(def);
+    }
+
+    function trackElementExplored(sym) {
+      if (!badgeState.exploredElements.includes(sym)) {
+        badgeState.exploredElements.push(sym);
+        saveBadgeState();
+        updateBadgeUI();
+      }
+      if (badgeState.exploredElements.length >= 10) {
+        unlockBadge('element_explorer');
+      }
+    }
+
+    function trackFlashcardFlipped(term) {
+      if (!badgeState.flippedCards.includes(term)) {
+        badgeState.flippedCards.push(term);
+        saveBadgeState();
+        updateBadgeUI();
+      }
+      if (badgeState.flippedCards.length >= 10) {
+        unlockBadge('flashcard_alchemist');
+      }
+    }
+
+    // Badge Modal Events
+    const badgeModal = document.getElementById('badgeModal');
+    const badgeShelfBtn = document.getElementById('badgeShelfBtn');
+    const closeBadgeModal = document.getElementById('closeBadgeModal');
+    const resetBadgesBtn = document.getElementById('resetBadgesBtn');
+    const badgeStudentName = document.getElementById('badgeStudentName');
+    const badgeGridEl = document.getElementById('badgeGrid');
+    const downloadAllBadgesBtn = document.getElementById('downloadAllBadgesBtn');
+    let resetConfirmPending = false;
+
+    if (badgeStudentName) {
+      badgeStudentName.value = badgeState.studentName || '';
+      badgeStudentName.addEventListener('input', () => {
+        badgeState.studentName = badgeStudentName.value;
+        saveBadgeState();
+      });
+    }
+
+    if (badgeGridEl) {
+      badgeGridEl.addEventListener('click', (e) => {
+        const dlBtn = e.target.closest('[data-dl-badge]');
+        if (dlBtn) {
+          downloadSingleBadge(dlBtn.dataset.dlBadge);
+        }
+      });
+    }
+
+    if (downloadAllBadgesBtn) {
+      downloadAllBadgesBtn.addEventListener('click', downloadBadgeCollection);
+    }
+
+    badgeShelfBtn.addEventListener('click', () => {
+      resetConfirmPending = false;
+      resetBadgesBtn.textContent = 'Reset Progress';
+      updateBadgeUI();
+      badgeModal.classList.add('open');
+    });
+    closeBadgeModal.addEventListener('click', () => badgeModal.classList.remove('open'));
+    badgeModal.addEventListener('click', (e) => {
+      if (e.target === badgeModal) badgeModal.classList.remove('open');
+    });
+    resetBadgesBtn.addEventListener('click', () => {
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        resetBadgesBtn.textContent = 'Click again to confirm reset';
+        return;
+      }
+      badgeState = { unlocked: [], exploredElements: ['Na'], flippedCards: [], studentName: badgeState.studentName || '' };
+      saveBadgeState();
+      resetConfirmPending = false;
+      resetBadgesBtn.textContent = 'Reset Progress';
+      updateBadgeUI();
+    });
+
+    updateBadgeUI();
+
     // ---------- QUIZ ----------
     const quizData = [
       {
-        q: '1. As you move down Group 1 (Li → Na → K), what happens to the atomic size?',
+        topic: 'periodic',
+        q: 'As you move down Group 1 (Li → Na → K), what happens to the atomic size?',
         opts: ['Decreases', 'Increases', 'Remains constant', 'Increases then decreases'],
         ans: 1,
         exp: 'Down a group, the number of electron-filled shells increases, placing valence electrons further from the nucleus.'
       },
       {
-        q: '2. Why does atomic size decrease across Period 3 from Sodium (Na) to Chlorine (Cl)?',
+        topic: 'periodic',
+        q: 'Why does atomic size decrease across Period 3 from Sodium (Na) to Chlorine (Cl)?',
         opts: [
           'The number of electron shells decreases',
           'The number of neutrons decreases',
@@ -1688,25 +2933,29 @@
         exp: 'Electrons are added to the same shell while proton number increases, resulting in stronger nuclear attraction.'
       },
       {
-        q: '3. Which element in Period 3 has the largest atomic radius?',
+        topic: 'periodic',
+        q: 'Which element in Period 3 has the largest atomic radius?',
         opts: ['Argon (Ar)', 'Chlorine (Cl)', 'Silicon (Si)', 'Sodium (Na)'],
         ans: 3,
         exp: 'Atomic size decreases left-to-right across a period, so Sodium (far left) is the largest in Period 3.'
       },
       {
-        q: '4. What is the electron arrangement of an element with proton number 17 (Chlorine)?',
+        topic: 'periodic',
+        q: 'What is the electron arrangement of an element with proton number 17 (Chlorine)?',
         opts: ['2.8.7', '2.7.8', '2.8.8', '2.8.1'],
         ans: 0,
         exp: 'Chlorine has 17 electrons: 2 in the first shell, 8 in the second shell, and 7 in the third shell (2.8.7).'
       },
       {
-        q: '5. How does the reactivity of Group 1 elements change down the group?',
+        topic: 'periodic',
+        q: 'How does the reactivity of Group 1 elements change down the group?',
         opts: ['Decreases', 'Increases', 'Stays the same', 'Becomes unreactive'],
         ans: 1,
         exp: 'As atomic size increases, the single valence electron is further from the nucleus and is lost more easily.'
       },
       {
-        q: '6. Why is Fluorine (F) more reactive than Iodine (I) in Group 17?',
+        topic: 'periodic',
+        q: 'Why is Fluorine (F) more reactive than Iodine (I) in Group 17?',
         opts: [
           'Fluorine has more electron shells',
           'Fluorine has a smaller atomic size, so its nucleus attracts an incoming electron more strongly',
@@ -1717,7 +2966,8 @@
         exp: 'Halogens react by gaining 1 electron. A smaller radius means stronger nuclear pull on the incoming electron.'
       },
       {
-        q: '7. Which trend occurs going from left to right across Period 3?',
+        topic: 'periodic',
+        q: 'Which trend occurs going from left to right across Period 3?',
         opts: [
           'Metallic properties increase',
           'Atomic radius increases',
@@ -1728,70 +2978,269 @@
         exp: 'Smaller atomic size and stronger nuclear charge across a period make atoms attract bonding electrons more strongly.'
       },
       {
-        q: '8. Element X has electron arrangement 2.8.2. Which Period and Group does X belong to?',
+        topic: 'periodic',
+        q: 'Element X has electron arrangement 2.8.2. Which Period and Group does X belong to?',
         opts: ['Period 2, Group 3', 'Period 3, Group 2', 'Period 3, Group 12', 'Period 2, Group 2'],
         ans: 1,
         exp: 'It has 3 electron-filled shells (Period 3) and 2 valence electrons (Group 2).'
       },
       {
-        q: '9. Which halogen is a reddish-brown liquid at room temperature and pressure?',
+        topic: 'periodic',
+        q: 'Which halogen is a reddish-brown liquid at room temperature and pressure?',
         opts: ['Fluorine (F₂)', 'Chlorine (Cl₂)', 'Bromine (Br₂)', 'Iodine (I₂)'],
         ans: 2,
         exp: 'At room temperature: F₂ and Cl₂ are gases, Br₂ is a liquid, and I₂ is a solid.'
       },
       {
-        q: '10. Elements in the same Group of the Periodic Table have the same number of:',
+        topic: 'periodic',
+        q: 'Elements in the same Group of the Periodic Table have the same number of:',
         opts: ['Protons', 'Neutrons', 'Electron-filled shells', 'Valence electrons'],
         ans: 3,
         exp: 'The number of valence electrons determines the Group and gives elements similar chemical properties.'
+      },
+      {
+        topic: 'bonds',
+        q: 'Why do the melting and boiling points of Group 1 alkali metals decrease down the group?',
+        opts: [
+          'van der Waals forces become weaker',
+          'Atomic size increases, so the metallic bond between cations and delocalised electrons weakens',
+          'The number of delocalised valence electrons decreases',
+          'Covalent bonds inside the molecules weaken'
+        ],
+        ans: 1,
+        exp: 'Each Group 1 metal still donates only 1 delocalised electron, while atomic radius and shielding increase—weakening the electrostatic metallic bond.'
+      },
+      {
+        topic: 'bonds',
+        q: 'Why do the melting and boiling points of Group 17 halogens increase down the group?',
+        opts: [
+          'The covalent bond inside each X₂ molecule gets stronger',
+          'Metallic bonds between atoms get stronger',
+          'Molecular size increases, so van der Waals (dispersion) forces between molecules become stronger',
+          'The number of protons inside the nucleus decreases'
+        ],
+        ans: 2,
+        exp: 'Melting/boiling a halogen overcomes weak intermolecular van der Waals forces, not covalent bonds. Larger electron clouds are more polarizable, creating stronger attractions.'
+      },
+      {
+        topic: 'bonds',
+        q: 'Why is ethanol (a covalent compound) soluble in water?',
+        opts: [
+          'It breaks into free-moving ions in water',
+          'It can form hydrogen bonds with water molecules',
+          'It has a very high melting point',
+          'Water is a non-polar solvent'
+        ],
+        ans: 1,
+        exp: 'Small covalent molecules with polar groups like –OH (ethanol) or –NH (ammonia) can form hydrogen bonds with water molecules.'
+      },
+      {
+        topic: 'rate',
+        q: 'How is the instantaneous rate of reaction at t = 30 s determined from a graph of volume of gas against time?',
+        opts: [
+          'Divide total volume by 30 s',
+          'Calculate the gradient (ΔV / Δt) of the tangent drawn to the curve at t = 30 s',
+          'Find the area under the curve from 0 to 30 s',
+          'Read the maximum volume of gas collected'
+        ],
+        ans: 1,
+        exp: 'Instantaneous rate is the rate at a specific instant, found from the slope/gradient of the tangent at that exact point on the curve.'
+      },
+      {
+        topic: 'rate',
+        q: 'Which catalyst is used to speed up the decomposition of hydrogen peroxide (H₂O₂)?',
+        opts: ['Copper(II) sulphate, CuSO₄', 'Manganese(IV) oxide, MnO₂', 'Iron, Fe', 'Vanadium(V) oxide, V₂O₅'],
+        ans: 1,
+        exp: 'Manganese(IV) oxide (MnO₂) catalyses 2H₂O₂ → 2H₂O + O₂, providing an alternative pathway with lower activation energy.'
+      },
+      {
+        topic: 'rate',
+        q: 'In the reaction between zinc and dilute sulphuric acid (Zn + H₂SO₄ → ZnSO₄ + H₂), which substance acts as a catalyst?',
+        opts: ['MnO₂', 'CuSO₄', 'Na₂S₂O₃', 'CaCO₃'],
+        ans: 1,
+        exp: 'Copper(II) sulphate (CuSO₄) solution acts as a catalyst to speed up the reaction between zinc and dilute sulphuric acid.'
+      },
+      {
+        topic: 'rate',
+        q: 'According to Collision Theory, what are the TWO conditions required for an effective collision?',
+        opts: [
+          'High pressure and a catalyst must be present',
+          'Energy ≥ activation energy (Eₐ) AND correct orientation',
+          'Low temperature and large surface area',
+          'Particles must be solid and dissolve in water'
+        ],
+        ans: 1,
+        exp: 'To break reactant bonds and form products, colliding particles must possess at least the activation energy (Eₐ) and collide in the correct orientation.'
+      },
+      {
+        topic: 'rate',
+        q: 'Why does the rate of reaction decrease as a reaction progresses over time?',
+        opts: [
+          'The activation energy increases over time',
+          'The temperature drops to zero',
+          'Reactant particles are used up, so fewer collisions occur per unit time',
+          'The catalyst stops working'
+        ],
+        ans: 2,
+        exp: 'As reactants are converted into products, the concentration/amount of reactant particles drops, lowering the frequency of effective collisions.'
+      },
+      {
+        topic: 'acids',
+        q: 'Why does hydrogen chloride (HCl) dissolved in tetrachloromethane NOT turn dry blue litmus paper red?',
+        opts: [
+          'HCl evaporates immediately in organic solvents',
+          'HCl exists as covalent molecules with no free H⁺ ions in organic solvents',
+          'Tetrachloromethane neutralises the HCl',
+          'Litmus paper only works with weak acids'
+        ],
+        ans: 1,
+        exp: 'Water is needed for acids to ionise and produce free H⁺ ions. In organic solvents like tetrachloromethane (or in dry/gaseous state), no free H⁺ ions are present.'
+      },
+      {
+        topic: 'acids',
+        q: 'Which statement correctly distinguishes acid strength from concentration?',
+        opts: [
+          'Dilute sulphuric acid (H₂SO₄) is a weak acid',
+          'Concentrated ethanoic acid (CH₃COOH) is a strong acid',
+          'Dilute sulphuric acid is still a strong acid, while concentrated ethanoic acid is still a weak acid',
+          'Strength and concentration mean the exact same thing'
+        ],
+        ans: 2,
+        exp: 'Strength depends on the degree of ionisation (complete vs. partial), whereas concentration depends on the amount of solute per unit volume of water.'
+      },
+      {
+        topic: 'acids',
+        q: 'What is the pH value of a 0.01 mol dm⁻³ sodium hydroxide (NaOH) solution?',
+        opts: ['2', '7', '12', '13'],
+        ans: 2,
+        exp: 'NaOH is a strong alkali, so [OH⁻] = 0.01 mol dm⁻³. pOH = −log(0.01) = 2, and pH = 14 − 2 = 12.'
+      },
+      {
+        topic: 'acids',
+        q: 'When an alkali is heated with an ammonium salt (e.g. NaOH + NH₄Cl), which gas is released?',
+        opts: ['Hydrogen gas (H₂)', 'Carbon dioxide gas (CO₂)', 'Ammonia gas (NH₃)', 'Oxygen gas (O₂)'],
+        ans: 2,
+        exp: 'Alkali + Ammonium salt → Salt + Ammonia gas (NH₃) + Water.'
+      },
+      {
+        topic: 'acids',
+        q: 'Which of the following salts is INSOLUBLE in water?',
+        opts: ['Potassium carbonate (K₂CO₃)', 'Lead(II) nitrate (Pb(NO₃)₂)', 'Barium sulphate (BaSO₄)', 'Ammonium chloride (NH₄Cl)'],
+        ans: 2,
+        exp: 'All nitrates and ANaK salts (NH₄⁺, Na⁺, K⁺) are soluble. Among sulphates, PbSO₄, BaSO₄, and CaSO₄ are insoluble.'
+      },
+      {
+        topic: 'acids',
+        q: 'Which method is used to prepare pure crystals of copper(II) sulphate (CuSO₄), a soluble non-ANaK salt?',
+        opts: [
+          'Titration of sulphuric acid with copper(II) hydroxide solution',
+          'Reacting sulphuric acid with excess insoluble copper(II) oxide, filtering, evaporating to ⅓ volume, and crystallising',
+          'Double decomposition (precipitation) of two aqueous solutions',
+          'Heating solid copper(II) carbonate strongly'
+        ],
+        ans: 1,
+        exp: 'Soluble non-ANaK salts are prepared by reacting an acid with an excess insoluble solid (metal, metal oxide, or metal carbonate), followed by filtration and crystallisation.'
       }
     ];
 
+    const TOPIC_BADGE_MAP = {
+      periodic: 'period_pro',
+      bonds: 'bond_builder',
+      acids: 'ph_master',
+      rate: 'catalyst_champion'
+    };
+
+    const TOPIC_TOTAL_QS = quizData.reduce((acc, item) => {
+      acc[item.topic] = (acc[item.topic] || 0) + 1;
+      return acc;
+    }, {});
+
+    let activeQuizTopic = 'all';
+    let activeQuizList = [...quizData];
     let qIndex = 0;
     let qScore = 0;
+    let qStreak = 0;
+    let topicRunStats = {};
     let answered = false;
 
     const quizBody = document.getElementById('quizBody');
     const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const quizStreakBadge = document.getElementById('quizStreakBadge');
     const quizProgress = document.getElementById('quizProgress');
+    const quizTopicBtns = document.querySelectorAll('#quizTopicBar .topic-pill');
+
+    function startQuiz(topic) {
+      activeQuizTopic = topic;
+      activeQuizList = topic === 'all' ? [...quizData] : quizData.filter(item => item.topic === topic);
+      qIndex = 0;
+      qScore = 0;
+      qStreak = 0;
+      topicRunStats = {};
+      answered = false;
+      renderQuiz();
+    }
+
+    quizTopicBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        quizTopicBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        startQuiz(btn.dataset.topic);
+      });
+    });
 
     function renderQuiz() {
-      quizScoreBadge.textContent = `Score: ${qScore} / ${quizData.length}`;
-      quizProgress.style.width = `${(qIndex / quizData.length) * 100}%`;
+      const total = activeQuizList.length;
+      quizScoreBadge.textContent = `Score: ${qScore} / ${total}`;
+      quizStreakBadge.textContent = `🔥 Streak: ${qStreak}`;
+      quizProgress.style.width = `${total ? (qIndex / total) * 100 : 0}%`;
 
-      if (qIndex >= quizData.length) {
-        const pct = Math.round((qScore / quizData.length) * 100);
+      if (qIndex >= total) {
+        const pct = Math.round((qScore / total) * 100);
+        // Evaluate completion & mastery badges
+        unlockBadge('lab_apprentice');
+        if (qScore === total && total > 0) {
+          unlockBadge('noble_gas');
+        }
+        Object.keys(topicRunStats).forEach(t => {
+          const st = topicRunStats[t];
+          if (st.total >= TOPIC_TOTAL_QS[t] && (st.correct / st.total) >= 0.8) {
+            unlockBadge(TOPIC_BADGE_MAP[t]);
+          }
+        });
+
         const msg = pct >= 80 ? 'Awesome work, SPM Chemistry star!' : pct >= 50 ? 'Good effort! Review the Explorer & Notes to level up.' : 'Keep practising! Try the Flashcards and retry.';
         quizBody.innerHTML = `
           <div class="quiz-summary">
             <div class="score-circle">
-              <span>${qScore}/${quizData.length}</span>
+              <span>${qScore}/${total}</span>
             </div>
             <h3 style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">${pct}% — Quiz Complete!</h3>
             <p style="color:var(--text-muted);margin-bottom:18px;">${msg}</p>
-            <button class="primary-btn" id="retryQuizBtn">🔄 Retry Quiz</button>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+              <button class="primary-btn" id="retryQuizBtn">🔄 Retry Quiz</button>
+              <button class="secondary-btn" id="openBadgesFromQuiz">🏆 View Badges (${badgeState.unlocked.length}/${BADGE_DEFS.length})</button>
+            </div>
           </div>
         `;
-        document.getElementById('retryQuizBtn').addEventListener('click', () => {
-          qIndex = 0;
-          qScore = 0;
-          answered = false;
-          renderQuiz();
+        document.getElementById('retryQuizBtn').addEventListener('click', () => startQuiz(activeQuizTopic));
+        document.getElementById('openBadgesFromQuiz').addEventListener('click', () => {
+          updateBadgeUI();
+          badgeModal.classList.add('open');
         });
         return;
       }
 
-      const item = quizData[qIndex];
+      const item = activeQuizList[qIndex];
       answered = false;
 
       quizBody.innerHTML = `
-        <div class="quiz-question">${item.q}</div>
+        <div class="quiz-question">${qIndex + 1}. ${item.q}</div>
         <div class="quiz-options">
           ${item.opts.map((opt, idx) => `<button class="option-btn" data-idx="${idx}">${opt}</button>`).join('')}
         </div>
         <div class="quiz-feedback" id="quizFeedback"></div>
         <div class="quiz-actions">
-          <button class="primary-btn" id="nextQBtn" style="display:none;">${qIndex === quizData.length - 1 ? 'See Results →' : 'Next Question →'}</button>
+          <button class="primary-btn" id="nextQBtn" style="display:none;">${qIndex === total - 1 ? 'See Results →' : 'Next Question →'}</button>
         </div>
       `;
 
@@ -1806,20 +3255,30 @@
           const chosen = Number(btn.dataset.idx);
           const isCorrect = chosen === item.ans;
 
+          if (!topicRunStats[item.topic]) {
+            topicRunStats[item.topic] = { correct: 0, total: 0 };
+          }
+          topicRunStats[item.topic].total++;
+
           optBtns.forEach(b => (b.disabled = true));
           if (isCorrect) {
             qScore++;
+            qStreak++;
+            topicRunStats[item.topic].correct++;
+            if (qStreak >= 5) unlockBadge('activation_energy');
             btn.classList.add('correct');
             feedback.className = 'quiz-feedback show good';
             feedback.innerHTML = `<strong>✅ Correct!</strong> ${item.exp}`;
           } else {
+            qStreak = 0;
             btn.classList.add('wrong');
             optBtns[item.ans].classList.add('correct');
             feedback.className = 'quiz-feedback show bad';
             feedback.innerHTML = `<strong>❌ Not quite.</strong> ${item.exp}`;
           }
 
-          quizScoreBadge.textContent = `Score: ${qScore} / ${quizData.length}`;
+          quizScoreBadge.textContent = `Score: ${qScore} / ${total}`;
+          quizStreakBadge.textContent = `🔥 Streak: ${qStreak}`;
           nextBtn.style.display = 'inline-block';
         });
       });
@@ -1834,46 +3293,86 @@
 
     // ---------- FLASHCARDS ----------
     const flashcards = [
-      { term: 'Proton Number', def: 'The number of protons in the nucleus of an atom. Determines the element’s position in the Periodic Table.' },
-      { term: 'Valence Electrons', def: 'Electrons located in the outermost electron-filled shell of an atom. Determines the element’s chemical properties.' },
-      { term: 'Electronegativity', def: 'The measure of an atom’s tendency to attract electrons toward itself in a chemical bond.' },
-      { term: 'Atomic Size (Radius)', def: 'Distance from the nucleus to the outermost electron shell. Decreases across a period; increases down a group.' },
-      { term: 'Alkali Metals (Group 1)', def: 'Soft, reactive metals with 1 valence electron (Li, Na, K). Reactivity increases down the group.' },
-      { term: 'Halogens (Group 17)', def: 'Reactive non-metals with 7 valence electrons (F, Cl, Br, I). Reactivity decreases down the group.' },
-      { term: 'Ionic Bond', def: 'A chemical bond formed by the transfer of electrons from a metal atom to a non-metal atom, producing oppositely charged ions.' },
-      { term: 'Covalent Bond', def: 'A chemical bond formed by the sharing of valence electrons between non-metal atoms.' },
-      { term: 'Catalyst', def: 'A substance that increases the rate of a chemical reaction by lowering the activation energy, without being chemically changed at the end.' }
+      // Periodic Table (6)
+      { topic: 'periodic', term: 'Proton Number', def: 'The number of protons in the nucleus of an atom. Determines the element’s position in the Periodic Table.' },
+      { topic: 'periodic', term: 'Valence Electrons', def: 'Electrons located in the outermost electron-filled shell of an atom. Determines the element’s chemical properties.' },
+      { topic: 'periodic', term: 'Electronegativity', def: 'The measure of an atom’s tendency to attract electrons toward itself in a chemical bond.' },
+      { topic: 'periodic', term: 'Atomic Size (Radius)', def: 'Distance from the nucleus to the outermost electron shell. Decreases across a period; increases down a group.' },
+      { topic: 'periodic', term: 'Alkali Metals (Group 1)', def: 'Soft, reactive metals with 1 valence electron (Li, Na, K). Reactivity increases down the group; melting/boiling points decrease.' },
+      { topic: 'periodic', term: 'Halogens (Group 17)', def: 'Reactive non-metals with 7 valence electrons (F, Cl, Br, I). Reactivity decreases down the group; melting/boiling points increase.' },
+      // Chemical Bonds (5)
+      { topic: 'bonds', term: 'Ionic Bond', def: 'A chemical bond formed by the transfer of electrons from a metal atom to a non-metal atom, producing oppositely charged ions.' },
+      { topic: 'bonds', term: 'Covalent Bond', def: 'A chemical bond formed by the sharing of valence electrons between non-metal atoms.' },
+      { topic: 'bonds', term: 'Metallic Bond', def: 'Strong electrostatic attraction between positively charged metal cations and a sea of delocalised valence electrons. Weakens down Group 1.' },
+      { topic: 'bonds', term: 'van der Waals Forces', def: 'Weak intermolecular forces of attraction between neutral molecules (like F₂, Cl₂, Br₂, I₂). Strengthens as molecular size increases down Group 17.' },
+      { topic: 'bonds', term: 'Hydrogen Bonding (Solubility)', def: 'Allows small polar covalent molecules (like ethanol, ammonia, and sugar) to dissolve in water by attracting water molecules.' },
+      // Acids, Bases & Salts (6)
+      { topic: 'acids', term: 'Role of Water (Acids & Alkalis)', def: 'Water allows acids to ionise into H⁺ ions and alkalis into OH⁻ ions. Dry acids, gaseous NH₃, and solutions in organic solvents have no free ions, so they show no acidic/alkaline properties.' },
+      { topic: 'acids', term: 'Strong vs Weak Acid / Alkali', def: 'Strong acids (HCl, HNO₃, H₂SO₄) and alkalis (NaOH, KOH) ionise/dissociate completely in water. Weak acids (CH₃COOH) and alkalis (NH₃(aq)) ionise only partially.' },
+      { topic: 'acids', term: 'Strength vs Concentration', def: 'Two separate concepts: strength is the degree of ionisation, while concentration is the amount of solute per dm³. Dilute H₂SO₄ is still strong; concentrated CH₃COOH is still weak.' },
+      { topic: 'acids', term: 'Basicity of an Acid', def: 'The maximum number of H⁺ ions produced by one acid molecule in water: monoprotic (HCl, HNO₃, CH₃COOH), diprotic (H₂SO₄), triprotic (H₃PO₄).' },
+      { topic: 'acids', term: 'Dilution & Titration Formulae', def: 'Dilution: M₁V₁ = M₂V₂ (moles of solute unchanged). Titration: MₐVₐ / M_bV_b = a / b, where a and b are the mole ratios from the balanced equation.' },
+      { topic: 'acids', term: 'Salt Solubility & Preparation', def: 'All Nitrates & ANaK salts are soluble. Prep: ANaK → Titration; Soluble non-ANaK → Acid + excess solid; Insoluble (e.g. AgCl, PbI₂, BaSO₄) → Precipitation.' },
+      // Rate of Reaction (7)
+      { topic: 'rate', term: 'Rate of Reaction', def: 'The change in the amount of reactants or products per unit time (Δ amount / Δ time). Shorter time taken means a higher rate of reaction.' },
+      { topic: 'rate', term: 'Average Rate vs Instantaneous Rate', def: 'Average rate is calculated over a time interval (using a data table). Instantaneous rate is the rate at a specific instant t, found from the gradient of the tangent to the curve.' },
+      { topic: 'rate', term: 'Collision Theory', def: 'Reactant particles must collide to react. The rate of reaction depends on the frequency of effective collisions (number of effective collisions per unit time).' },
+      { topic: 'rate', term: 'Effective Collision Conditions', def: 'Colliding particles must (1) have energy equal to or greater than the activation energy (Eₐ), and (2) collide in the correct orientation.' },
+      { topic: 'rate', term: 'Activation Energy (Eₐ)', def: 'The minimum amount of energy required by colliding reactant particles to break bonds and start a chemical reaction.' },
+      { topic: 'rate', term: 'Catalyst', def: 'A substance that increases the rate of reaction by providing an alternative pathway with lower activation energy (Eₐ), while remaining chemically unchanged.' },
+      { topic: 'rate', term: 'MnO₂ vs CuSO₄ Catalysts', def: 'MnO₂ catalyses the decomposition of hydrogen peroxide (2H₂O₂ → 2H₂O + O₂). CuSO₄ catalyses Zn + H₂SO₄ → ZnSO₄ + H₂.' }
     ];
 
+    let activeFlashList = [...flashcards];
     let cardIdx = 0;
     const flashCard = document.getElementById('flashCard');
     const flashTerm = document.getElementById('flashTerm');
     const flashDef = document.getElementById('flashDef');
     const flashCounter = document.getElementById('flashCounter');
+    const flashTopicBtns = document.querySelectorAll('#flashTopicBar .topic-pill');
 
     function renderCard() {
       flashCard.classList.remove('flipped');
       setTimeout(() => {
-        flashTerm.textContent = flashcards[cardIdx].term;
-        flashDef.textContent = flashcards[cardIdx].def;
-        flashCounter.textContent = `Card ${cardIdx + 1} of ${flashcards.length}`;
+        flashTerm.textContent = activeFlashList[cardIdx].term;
+        flashDef.textContent = activeFlashList[cardIdx].def;
+        flashCounter.textContent = `Card ${cardIdx + 1} of ${activeFlashList.length}`;
       }, 120);
     }
 
-    flashCard.addEventListener('click', () => flashCard.classList.toggle('flipped'));
-    document.getElementById('flipCardBtn').addEventListener('click', () => flashCard.classList.toggle('flipped'));
+    function flipCurrentCard() {
+      flashCard.classList.toggle('flipped');
+      if (flashCard.classList.contains('flipped')) {
+        trackFlashcardFlipped(activeFlashList[cardIdx].term);
+      }
+    }
+
+    flashTopicBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        flashTopicBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const topic = btn.dataset.topic;
+        activeFlashList = topic === 'all' ? [...flashcards] : flashcards.filter(c => c.topic === topic);
+        cardIdx = 0;
+        renderCard();
+      });
+    });
+
+    flashCard.addEventListener('click', flipCurrentCard);
+    document.getElementById('flipCardBtn').addEventListener('click', flipCurrentCard);
     document.getElementById('prevCard').addEventListener('click', () => {
-      cardIdx = (cardIdx - 1 + flashcards.length) % flashcards.length;
+      cardIdx = (cardIdx - 1 + activeFlashList.length) % activeFlashList.length;
       renderCard();
     });
     document.getElementById('nextCard').addEventListener('click', () => {
-      cardIdx = (cardIdx + 1) % flashcards.length;
+      cardIdx = (cardIdx + 1) % activeFlashList.length;
       renderCard();
     });
 
     // Init first flashcard immediately
-    flashTerm.textContent = flashcards[0].term;
-    flashDef.textContent = flashcards[0].def;
+    flashTerm.textContent = activeFlashList[0].term;
+    flashDef.textContent = activeFlashList[0].def;
+    flashCounter.textContent = `Card 1 of ${activeFlashList.length}`;
   </script>
 </body>
 </html>
